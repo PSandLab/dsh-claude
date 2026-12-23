@@ -18,6 +18,8 @@
 
 在插件设置的「主题风格」中切换 Claude 与 DeepSeek 风格，明暗外观跟随系统。外观设置内置 Claude、DeepSeek、羊皮纸、森林、暮色、蔷薇六套配色预设，支持修改预设，或新建、复制、重命名与删除配色方案。
 
+在提供对应原生扩展点的宿主上，首页问候标题、工作区远程执行机标记与自绘模型座位的官方团队图标优先使用宿主原生插槽；搜索结果中的插件扩展分组与自定义条目可直接打开对应分组详情。宿主支持删除预留时，已归档会话删除先持有写锁再移除存储与归档，不支持删除的存储后端（如 SQLite）会明确提示并保留会话。未声明这些能力的旧版宿主继续使用原有实现。
+
 ### Claude
 
 <table>
@@ -80,7 +82,7 @@ dsh plugin --profile web add dsh-claude-style                    # npm 包（推
 dsh plugin --profile web add Nwflower/dsh-claude-style#dist      # GitHub 发布分支
 ```
 
-也可从[插件市场](https://github.com/dsh-market/dsh-market)或 dsh-web-all 皮肤中心安装。同一时刻只启用一个主题；需要 dsh ≥ 0.2.2-rc.3（已在 0.3.0-rc.4 上验证），安装后重启 DeepSeek Harness。
+也可从[插件市场](https://github.com/dsh-market/dsh-market)或 dsh-web-all 皮肤中心安装。同一时刻只启用一个主题；需要 dsh ≥ 0.2.2-rc.3（已在 0.3.0-rc.4 与 0.4.0-alpha.1 上验证），安装后重启 DeepSeek Harness。
 
 ## 字体
 
