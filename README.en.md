@@ -2,53 +2,33 @@
 
 # DSH Claude Style
 
-**A theme plugin that brings the look and feel of Claude Code Desktop to DeepSeek Harness.**
+**A Claude-inspired workspace for DeepSeek Harness, with the DeepSeek whale and wordmark.**
 
-> **Your next Claude Code Desktop doesn't have to be Claude Code.**
+This fork builds on [Nwflower’s DSH Claude Style](https://github.com/Nwflower/dsh-claude-style).
 
 [![English](https://img.shields.io/badge/lang-English-blue.svg)](README.en.md)
 [![简体中文](https://img.shields.io/badge/lang-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red.svg)](README.md)
-[![version](https://img.shields.io/npm/v/dsh-claude-style?style=flat&label=version&color=D97757)](https://www.npmjs.com/package/dsh-claude-style)
-[![downloads](https://img.shields.io/npm/dm/dsh-claude-style?style=flat&label=downloads&color=D97757)](https://www.npmjs.com/package/dsh-claude-style)
-[![GitHub stars](https://img.shields.io/github/stars/Nwflower/dsh-claude-style?style=flat&label=%E2%98%85&color=08C)](https://github.com/Nwflower/dsh-claude-style)
 
 </div>
 
 ## Preview
 
-Switch between Claude and DeepSeek styles under Theme style in plugin settings; light and dark modes follow the system. Appearance includes six built-in color presets — Claude, DeepSeek, Parchment, Forest, Dusk and Rose — and lets you edit presets or create, duplicate, rename and delete custom color schemes.
+New profiles pair DeepSeek branding with the warm Claude palette and a pixel crab. Existing profiles keep their choices. In Studio, reopen a recent chat or expand **Activity** to compare the last seven days with the week before.
 
-Where the host declares the matching native slots, the home greeting headline, the workspace execution-machine mark and the official team icon on the self-drawn model seat use those slots first, and plugin section groups and custom entries found in search open their section details directly. When the host supports deletion reservations, archived-session deletion holds the write lock before removing storage and archive membership, while storage backends that cannot delete sessions (such as SQLite) refuse explicitly and keep the session. Older hosts without these capabilities keep the previous behavior.
-
-### Claude
+Press **⌘K** or **Ctrl+K** for commands, including an optional paper texture. Use **#** on highlighted code blocks to toggle line numbers. The previews show sample sessions in light and dark mode.
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/Nwflower/dsh-claude-style/master/docs/screenshots/claude-home-light.png" alt="Claude style, Code home (light)" /></td>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/Nwflower/dsh-claude-style/master/docs/screenshots/claude-home-dark.png" alt="Claude style, Code home (dark)" /></td>
+    <td align="center" width="50%"><img src="docs/screenshots/desk-home-light.png" alt="DeepSeek home (light)" /></td>
+    <td align="center" width="50%"><img src="docs/screenshots/desk-home-dark.png" alt="DeepSeek home (dark)" /></td>
   </tr>
   <tr>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/Nwflower/dsh-claude-style/master/docs/screenshots/claude-conversation-light.png" alt="Claude style, conversation view (light)" /></td>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/Nwflower/dsh-claude-style/master/docs/screenshots/claude-conversation-dark.png" alt="Claude style, conversation view (dark)" /></td>
+    <td align="center" width="50%"><img src="docs/screenshots/desk-conversation-light.png" alt="DeepSeek conversation (light)" /></td>
+    <td align="center" width="50%"><img src="docs/screenshots/desk-conversation-dark.png" alt="DeepSeek conversation (dark)" /></td>
   </tr>
 </table>
 
-> Code home above, conversation view below; light on the left, dark on the right.
-
-### DeepSeek
-
-<table>
-  <tr>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/Nwflower/dsh-claude-style/master/docs/screenshots/deepseek-home-light.png" alt="DeepSeek style, Code home (light)" /></td>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/Nwflower/dsh-claude-style/master/docs/screenshots/deepseek-home-dark.png" alt="DeepSeek style, Code home (dark)" /></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/Nwflower/dsh-claude-style/master/docs/screenshots/deepseek-conversation-light.png" alt="DeepSeek style, conversation view (light)" /></td>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/Nwflower/dsh-claude-style/master/docs/screenshots/deepseek-conversation-dark.png" alt="DeepSeek style, conversation view (dark)" /></td>
-  </tr>
-</table>
-
-> Deepy the pixel whale stands on the input box across eight states:
+> You can also choose Deepy, the pixel whale, under Appearance → Mascot.
 
 <table>
   <tr>
@@ -69,20 +49,21 @@ Where the host declares the matching native slots, the home greeting headline, t
 
 Import a directory or ZIP under Appearance → Mascot to pin a local character or switch by model. Packs reuse existing scenes with default action rotation, ping-pong frames, clips, a shared reference height and optional audio. The plugin bundles no third-party character artwork and executes no pack code. See [Local mascot packs](docs/MASCOT-PACKS.md) for the format and storage contract.
 
-## Installation
+## Install this fork
 
-Add the package name from the official Plugins page, or install from a terminal:
-
-```
-dsh-claude-style
-```
+Build from this checkout and install the packaged plugin in your web profile. The upstream npm package has a separate release cycle.
 
 ```bash
-dsh plugin --profile web add dsh-claude-style                    # npm package (recommended)
-dsh plugin --profile web add Nwflower/dsh-claude-style#dist      # GitHub release branch
+npm ci
+npm run build
+dsh plugin --profile web add "$PWD/$(npm pack --silent)"
 ```
 
-Also available from the [plugin market](https://github.com/dsh-market/dsh-market) or the Skin Center of dsh-web-all. Enable one theme at a time; dsh ≥ 0.2.2-rc.3 is required (verified on 0.3.0-rc.4 and 0.4.0-alpha.1), and restart DeepSeek Harness after installing.
+Enable one theme at a time and restart DeepSeek Harness after installing. This fork shares the `dsh-claude-style` package name with upstream.
+
+Switch between Claude and DeepSeek styles under Theme style in plugin settings; light and dark modes follow the system. Appearance includes six built-in color presets — Claude, DeepSeek, Parchment, Forest, Dusk and Rose — and lets you edit presets or create, duplicate, rename and delete custom color schemes.
+
+Where the host declares the matching native slots, the home greeting headline, the workspace execution-machine mark and the official team icon on the self-drawn model seat use those slots first, and plugin section groups and custom entries found in search open their section details directly. When the host supports deletion reservations, archived-session deletion holds the write lock before removing storage and archive membership, while storage backends that cannot delete sessions (such as SQLite) refuse explicitly and keep the session. Older hosts without these capabilities keep the previous behavior.
 
 ## Fonts
 
@@ -94,9 +75,9 @@ To enable them, install the `.ttf` files on your system, or copy them into `$DSH
 
 | Document | Contents |
 | --- | --- |
-| [Architecture](https://github.com/Nwflower/dsh-claude-style/blob/master/docs/ARCHITECTURE.md) | Repository layout, engine and half boundaries, cross-module invariants |
-| [Design tokens](https://github.com/Nwflower/dsh-claude-style/blob/master/docs/STYLE.md) | Palette, typography, shape, motion and layer rules |
-| [Architecture decisions](https://github.com/Nwflower/dsh-claude-style/blob/master/docs/adr/README.md) | One page per direction: background, decision, consequences, revisiting conditions |
+| [Architecture](https://github.com/PSandLab/dsh-claude/blob/master/docs/ARCHITECTURE.md) | Repository layout, engine and half boundaries, cross-module invariants |
+| [Design tokens](https://github.com/PSandLab/dsh-claude/blob/master/docs/STYLE.md) | Palette, typography, shape, motion and layer rules |
+| [Architecture decisions](https://github.com/PSandLab/dsh-claude/blob/master/docs/adr/README.md) | One page per direction: background, decision, consequences, revisiting conditions |
 | [Changelog](docs/CHANGELOG.md) | Version history |
 | [Contributing](https://github.com/Nwflower/dsh-claude-style/blob/master/CONTRIBUTING.md) | Contribution flow and change-fragment format |
 
@@ -119,6 +100,6 @@ The Sodium rendering engine is licensed under the [PolyForm Shield License 1.0.0
 
 > Want to import your Claude Code / Codex session history into DSH and keep the conversation going? Try the author's companion plugin [Nwflower/dsh-chat-import](https://github.com/Nwflower/dsh-chat-import).
 
-## Star History
+## Upstream star history
 
 [![Star History Chart](https://api.star-history.com/svg?repos=Nwflower/dsh-claude-style&type=Date)](https://star-history.com/#Nwflower/dsh-claude-style&Date)
