@@ -18,7 +18,6 @@ export function installRunEffects(ctx: HostContext, say: (text: string) => void)
   const status = createTabStatus()
   const live = buildElement('div', 'dsh-claude-lively-live')
   live.setAttribute('role', 'status')
-  document.body.appendChild(live)
   let startedAt = 0
   const cards = observeMatches<HTMLElement>(COMPOSER_CARD_SELECTOR)
 
@@ -58,6 +57,7 @@ export function installRunEffects(ctx: HostContext, say: (text: string) => void)
   document.addEventListener('visibilitychange', seen)
   window.addEventListener('focus', seen)
 
+  document.body.appendChild(live)
   return () => {
     feed.dispose()
     rows.release()

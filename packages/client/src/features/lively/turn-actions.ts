@@ -100,6 +100,7 @@ export function installTurnActions() {
   const extras: HTMLElement[] = []
   const content = observeMatches<HTMLElement>(`[data-chat-flow] thead tr, ${CODE_BLOCK_SELECTOR}`, () => furnish())
   function furnish() {
+    for (let i = extras.length - 1; i >= 0; i--) if (!extras[i].isConnected) extras.splice(i, 1)
     for (const element of content.all()) {
       if (element.closest('[data-streaming]') !== null) continue
       if (element instanceof HTMLTableRowElement) {
@@ -124,7 +125,23 @@ export function installTurnActions() {
         button.addEventListener('click', () => void copyImage(element.querySelector(CODE_BLOCK_CONTENT_SELECTOR)?.textContent ?? ''))
         // Beside the host's own wrap and copy, so the banner keeps its two ends.
         const actions = banner.lastElementChild ?? banner
-        actions.prepend(button)
+        const numbers = buildElement('button', 'dsh-claude-lively-numbers', '#')
+        numbers.type = 'button'
+        numbers.title = copy('lineNumbers')
+        numbers.setAttribute('aria-label', numbers.title)
+        const preferred = recall('numbers', false)
+        element.classList.toggle('dsh-claude-lively-numbered', preferred)
+        numbers.setAttribute('aria-pressed', String(preferred))
+        numbers.addEventListener('click', () => {
+          const enabled = numbers.getAttribute('aria-pressed') !== 'true'
+          remember('numbers', enabled)
+          for (const item of content.all()) {
+            if (!(item instanceof HTMLTableRowElement)) item.classList.toggle('dsh-claude-lively-numbered', enabled)
+            item.querySelector('.dsh-claude-lively-numbers')?.setAttribute('aria-pressed', String(enabled))
+          }
+        })
+        actions.prepend(numbers, button)
+        extras.push(numbers)
         extras.push(button)
       }
     }
@@ -146,6 +163,7 @@ export function installTurnActions() {
     document.querySelectorAll(`[${LIVELY_COLLAPSED_ATTR}]`).forEach((element) => element.removeAttribute(LIVELY_COLLAPSED_ATTR))
     tails.release()
     seats.release()
+    for (const item of content.all()) item.classList.remove('dsh-claude-lively-numbered')
     content.release()
   }
 }

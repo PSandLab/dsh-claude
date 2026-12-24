@@ -1,4 +1,9 @@
 {
+  "homeContinue": { "zh": "继续会话", "en": "Continue working" },
+  "homeActivity": { "zh": "活动统计", "en": "Activity" },
+  "homeWeek": { "zh": "最近七天", "en": "Last 7 days" },
+  "homePrevious": { "zh": "前七天", "en": "Previous 7 days" },
+  "homeQuiet": { "zh": "首次对话后显示活动", "en": "Activity will appear after your first chat" },
   "homeTabOverview": { "zh": "概览", "en": "Overview" },
   "homeTabModels": { "zh": "模型", "en": "Models" },
   "homeRangeAll": { "zh": "全部", "en": "All" },

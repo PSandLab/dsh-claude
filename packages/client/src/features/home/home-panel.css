@@ -5,8 +5,7 @@
    new-conversation page — so the classic layout is untouched.
    The two tab bodies live in home-overview.css and home-models.css. */
 
-/* The scroll body centres the hero stack; the studio form starts at the top and
-   lets the seat take the rest of the column, so the card lands on the bottom edge. */
+/* The panel shrinks first on short windows. */
 body[data-dsh-claude-style] [data-dsh-claude-home-hero] [data-dsh-claude-part~="scroll-body"] {
   justify-content: flex-start;
 }
@@ -24,16 +23,9 @@ body[data-dsh-claude-style] [data-dsh-claude-home-hero] [data-dsh-claude-part~="
   min-height: 0;
 }
 
-/* The stack becomes the column: greeting, panel, context row, card. Its own
-   32px foot is the hero's centred-box treatment; the studio form drops the foot
-   and fills the seat, so the context row and the card rest on the bottom edge.
-   The composer keeps the 720px column, while the greeting and the dashboard
-   card read as a 480px block against its left edge. */
+
 body[data-dsh-claude-style] [data-dsh-claude-home-hero] [data-dsh-claude-part~="composer-stack"][data-dsh-claude-part~="composer-hero"] {
-  /* The conversation form's own rule pins this stack to its content height; the
-     studio column has to fill the seat for the card to reach the bottom edge.
-     Naming the stack by both its classes matches that gated rule's weight, and
-     this sheet comes after it, so the studio column wins. */
+  justify-content: safe center;
   flex: 1 1 auto;
   box-sizing: border-box;
   width: 100%;
@@ -41,7 +33,7 @@ body[data-dsh-claude-style] [data-dsh-claude-home-hero] [data-dsh-claude-part~="
   height: auto;
   min-height: 0;
   margin-inline: auto;
-  gap: 10px;
+  gap: 14px;
   padding-bottom: 16px;
 }
 
@@ -63,19 +55,12 @@ body[data-dsh-claude-style] .dsh-claude-home-seat {
 }
 
 body[data-dsh-claude-style][data-dsh-claude-home-layout="studio"] [data-dsh-claude-part~="composer-hero"] :is([data-slot="conversation.input.dock"] > :not([data-slot-item]), [data-slot="conversation.input.dock"] > [data-slot-item] > *, .dsh-claude-home-seat > *, .dsh-claude-home-panel) {
-  order: 1;
-  /* A window too short for the whole panel shrinks the panel instead of the
-     page: the greeting stays on the top edge, the context row and the card on
-     the bottom, and the panel scrolls inside the room between them. */
+  order: 4;
   flex: 0 1 auto;
   min-height: 0;
-  /* The panel is the narrow dashboard card, left-aligned on the composer's own
-     left edge; the free width to its right stays empty. The width is stated
-     rather than left to the content, so the head's copy length cannot resize the
-     card. */
-  width: 480px;
-  max-width: calc(100% - var(--dsh-composer-side-clearance, 0px));
-  margin-right: auto;
+  width: calc(100% - 2 * var(--dsh-composer-side-clearance, 0px));
+  max-width: 100%;
+  margin-inline: var(--dsh-composer-side-clearance, 0px);
 }
 
 /* The host's slot anchors draw no box (`display: contents`), so their children
@@ -83,7 +68,7 @@ body[data-dsh-claude-style][data-dsh-claude-home-layout="studio"] [data-dsh-clau
    take its place itself, or the composer card lands straight under the greeting
    with the panel after it. */
 body[data-dsh-claude-style][data-dsh-claude-home-layout="studio"] [data-dsh-claude-part~="composer-hero"] :is([data-dsh-claude-holds~="home-dock"], [data-slot="conversation.input.dock"], .dsh-claude-home-seat) {
-  order: 1;
+  order: 4;
 }
 
 /* Every wrapper between the hero stack and the card takes order 3, so an extra
@@ -95,20 +80,14 @@ body[data-dsh-claude-style][data-dsh-claude-home-layout="studio"] [data-dsh-clau
 
 body[data-dsh-claude-style][data-dsh-claude-home-layout="studio"] [data-dsh-claude-part~="composer-hero"] :is([data-dsh-claude-holds~="hero-workspace-row"], [data-dsh-claude-part~="hero-workspace-row"]) {
   order: 2;
-  /* Everything below the panel drops to the bottom edge: the auto margin eats
-     the free column and carries the context row and the card down with it. */
-  margin-top: auto;
+  margin-top: 8px;
 }
 
 body[data-dsh-claude-style][data-dsh-claude-home-layout="studio"] [data-dsh-claude-part~="composer-hero"] [data-dsh-claude-part~="hero-workspace-row"] {
   gap: 8px;
 }
 
-/* When the hero stack carries no context row, the composer card takes the auto
-   margin itself so it still rests on the bottom edge. */
-body[data-dsh-claude-style][data-dsh-claude-home-layout="studio"] [data-dsh-claude-part~="composer-hero"]:not([data-dsh-claude-holds~="has-hero-workspace-row"]) :is([data-dsh-claude-holds~="composer-card"], [data-composer-card]) {
-  margin-top: auto;
-}
+
 
 /* The host's hero options cluster — the worktree picker, and whatever else a
    plugin hangs in `conversation.hero.options` — carries `margin-left: auto` and
@@ -164,19 +143,17 @@ body[data-dsh-claude-style][data-dsh-claude-page-under-768][data-dsh-claude-home
   margin-inline: auto;
 }
 
-/* Claude Code's home greeting is a 20px sans line with a small brand mark.
-   The serif display rule (theme/typography.css) reaches the headline AND the
-   titleGroup inside it — the class name contains "title" — so both elements
-   have to leave it behind, and the extra attribute on the root plus the root
-   qualifier carry past the hero's own 44.2px size as well. */
+
 body[data-dsh-claude-style] [data-dsh-claude-home-hero] [data-dsh-claude-part~="hero-headline"],
 body[data-dsh-claude-style] [data-dsh-claude-home-hero] [data-dsh-claude-part~="hero-headline"] [data-dsh-claude-part~="hero-title-group"],
 body[data-dsh-claude-style] [data-dsh-claude-home-hero] [data-dsh-claude-part~="hero-headline"] [data-dsh-claude-part~="hero-title-group"] > span {
   justify-content: flex-start;
-  font-family: var(--dsw-font-family);
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 26px;
+  font-family: var(--dsh-claude-font-serif);
+  font-size: clamp(24px, 3vw, 36px);
+  letter-spacing: -.032em;
+  text-wrap: balance;
+  font-weight: 450;
+  line-height: 1.25;
   color: var(--dsw-alias-label-primary, #161616);
 }
 
@@ -189,9 +166,9 @@ body[data-dsh-claude-style] [data-dsh-claude-home-hero] [data-dsh-claude-part~="
    mark keeps the width its own proportions give it, as it does in the
    sidebar (features/brand/brand.css). */
 body[data-dsh-claude-style] [data-dsh-claude-home-hero] [data-dsh-claude-part~="hero-mark"]::before {
-  width: calc(21px * var(--dsh-claude-custom-mark-ratio, 1));
+  width: calc(34px * var(--dsh-claude-custom-mark-ratio, 1));
   max-width: 100%;
-  height: 21px;
+  height: 34px;
 }
 
 /* The panel draws only inside the studio hero stack. Sending the first message
@@ -215,12 +192,9 @@ body[data-dsh-claude-style] .dsh-claude-home-panel {
      takes the same inset so the two keep one outer edge. Its content starts on
      the page's content line inside that edge. */
   margin: 0 var(--dsh-composer-side-clearance, 0px);
-  padding: 12px;
-  padding-left: var(--dsh-claude-home-content-inset);
+  padding: 0 var(--dsh-claude-home-content-inset);
   border-radius: 12px;
-  /* Claude Code's panel is a flat warm-gray wash with no outline: a whisper of
-     the label tone over the card tone, which flips with the theme on its own. */
-  background: color-mix(in srgb, var(--dsw-alias-label-primary, #161616) 4%, var(--dsw-alias-bg-layer-2, #ffffff));
+  background: transparent;
   overflow: auto;
   /* Claude Code fades its dashboard into the context row when the window cuts
      it short. The mask's transparent 32px foot hangs below the box at rest, so
@@ -379,3 +353,122 @@ body[data-dsh-claude-style] .dsh-claude-hero-host-sep {
   margin-left: 6px;
   background: var(--dsw-alias-border-l3);
 }
+
+body[data-dsh-claude-style] .dsh-claude-home-detail:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 16px;
+  background: var(--dsw-alias-bg-layer-1);
+}
+body[data-dsh-claude-style] .dsh-claude-home-recent {
+  display: grid;
+  gap: 2px;
+  margin-block-start: 6px;
+}
+body[data-dsh-claude-style] .dsh-claude-home-recent > strong {
+  padding: 0 0 5px;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--dsw-alias-label-secondary);
+}
+body[data-dsh-claude-style] :is(.dsh-claude-home-summary,.dsh-claude-home-recent button) {
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-width: 0;
+  width: 100%;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 0;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+  color: var(--dsw-alias-label-primary);
+  font: 500 13px/1.5 var(--dsw-font-family);
+  transition: background-color var(--dsh-claude-timing-feedback);
+}
+body[data-dsh-claude-style] .dsh-claude-home-recent button::before {
+  content: "";
+  width: 13px;
+  height: 10px;
+  border-radius: 5px 5px 5px 1px;
+  border: 1.4px solid var(--dsw-alias-label-secondary);
+}
+body[data-dsh-claude-style] .dsh-claude-home-recent button span,
+body[data-dsh-claude-style] .dsh-claude-home-panel :is(small,time) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body[data-dsh-claude-style] .dsh-claude-home-recent button span { flex: 1; }
+body[data-dsh-claude-style] .dsh-claude-home-panel :is(small,time) {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+body[data-dsh-claude-style] .dsh-claude-home-recent small { max-width: 25%; }
+body[data-dsh-claude-style] button.dsh-claude-home-summary {
+  background-color: color-mix(in srgb, var(--dsw-alias-label-primary) 3%, transparent);
+  padding-block: 12px;
+}
+body[data-dsh-claude-style] .dsh-claude-home-summary strong { font-weight: 580; }
+body[data-dsh-claude-style] .dsh-claude-home-summary b { font-variant-numeric: tabular-nums; }
+body[data-dsh-claude-style] .dsh-claude-home-summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-inline-start: auto;
+  flex: none;
+  border: solid var(--dsw-alias-label-secondary);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+  transition: rotate var(--dsh-claude-duration-open) var(--dsh-claude-ease-settle);
+}
+body[data-dsh-claude-style] .dsh-claude-home-summary[aria-expanded="true"]::after { rotate: 225deg; }
+body[data-dsh-claude-style] :is(button.dsh-claude-home-summary,.dsh-claude-home-recent button):hover {
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 8%, transparent);
+}
+body[data-dsh-claude-style] .dsh-claude-home-spark {
+  display: flex;
+  align-items: end;
+  gap: 2px;
+  height: 20px;
+}
+body[data-dsh-claude-style] .dsh-claude-home-spark i {
+  width: 4px;
+  border-radius: 3px;
+  background-color: var(--dsw-alias-brand-primary);
+  transition: height var(--dsh-claude-duration-open) var(--dsh-claude-ease-settle);
+}
+body[data-dsh-claude-style] .dsh-claude-home-spark i:nth-child(-n+7) { opacity: .4; }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"] .dsh-claude-home-detail:not([hidden]),
+body[data-dsh-claude-style][data-dsh-claude-motion="full"] .dsh-claude-home-recent button,
+body[data-dsh-claude-style][data-dsh-claude-motion="full"] .dsh-claude-home-summary,
+body[data-dsh-claude-style][data-dsh-claude-motion="full"] [data-dsh-claude-home-hero] [data-composer-card] {
+  animation: dsh-claude-desk-in var(--dsh-claude-duration-enter) var(--dsh-claude-ease-settle) backwards;
+}
+body[data-dsh-claude-style][data-dsh-claude-motion="full"] .dsh-claude-home-recent button:nth-of-type(2) { animation-delay: var(--dsh-claude-duration-stagger); }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"] .dsh-claude-home-recent button:nth-of-type(3),
+body[data-dsh-claude-style][data-dsh-claude-motion="full"] .dsh-claude-home-summary { animation-delay: var(--dsh-claude-duration-feedback); }
+@keyframes dsh-claude-desk-in {
+  from { opacity: 0; translate: 0 6px; }
+}
+
+body[data-dsh-claude-style] [data-dsh-claude-home-hero] [data-dsh-claude-part~="composer-hero"]:not([data-dsh-claude-holds~="has-hero-workspace-row"]) [data-dsh-claude-part~="hero-headline"] {
+  padding-bottom: 20px;
+}
+body[data-dsh-claude-style][data-dsh-claude-motion="full"] .dsh-claude-home-stat-value {
+  animation: dsh-claude-desk-in var(--dsh-claude-duration-open) var(--dsh-claude-ease-settle);
+}
+
+body[data-dsh-claude-style] .dsh-claude-home-panel .dsh-claude-home-summary {
+  margin-inline: calc(-1 * var(--dsh-claude-home-content-inset));
+  width: calc(100% + 2 * var(--dsh-claude-home-content-inset));
+  padding-inline: var(--dsh-claude-home-content-inset);
+}
+body[data-dsh-claude-style] .dsh-claude-home-summary small { white-space: normal; }
+body[data-dsh-claude-style][data-dsh-claude-page-under-768] .dsh-claude-home-spark { display: none; }

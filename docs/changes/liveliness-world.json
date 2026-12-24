@@ -3,6 +3,6 @@
   "group": "new",
   "order": 1,
   "external": true,
-  "zh": "活跃程度新增：工具调用时间线与动作图标、差异与计数动画、待办进度、大段粘贴转附件、发送键与强度描边、跳到最新、命令面板（Ctrl/⌘ + K）、回答的星标/复制 Markdown/复制为图片/折叠、整段对话导出、吉祥物装扮、随工具走动、可抛掷、接住拖入的文件、子代理小鲸鱼，以及会话切换与主题切换过渡",
-  "en": "More liveliness: a tool call timeline with acting icons, diff and counter motion, to-do progress, long pastes attached as files, send button and effort rim, jump to latest, a command palette (Ctrl/Cmd + K), star, copy as Markdown or picture and fold on each answer, whole chat export, mascot outfits that walk to the running tool, can be thrown and take dropped files, baby whales for subagents, and session and theme transitions"
+  "zh": "活跃程度新增工具调用时间线与动作图标、差异与计数动画、待办进度、大段粘贴转附件、发送键与强度描边、跳到最新、命令面板（Ctrl/⌘ + K）、回答的星标/复制 Markdown/复制为图片/折叠、整段对话导出、吉祥物装扮、随工具走动、可抛掷、接住拖入的文件、子代理小鲸鱼，以及会话切换与主题切换过渡",
+  "en": "Liveliness adds a tool call timeline with acting icons, diff and counter motion, to-do progress, long pastes attached as files, send button and effort rim, jump to latest, a command palette (Ctrl/Cmd + K), star, copy as Markdown or picture and fold on each answer, whole chat export, mascot outfits that walk to the running tool, can be thrown and take dropped files, baby whales for subagents, and session and theme transitions"
 }

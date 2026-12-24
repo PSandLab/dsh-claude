@@ -1,7 +1,7 @@
 /* Composer: the send button grows in, nudges, and pulses while a turn runs. */
 body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) button.dsh-claude-lively-send { transition: scale var(--dsh-claude-duration-enter) var(--dsh-claude-ease-spring), rotate var(--dsh-claude-duration-enter) var(--dsh-claude-ease-spring); }
-body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) button.dsh-claude-lively-send:disabled { scale: 0.82; rotate: -12deg; }
-body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) button.dsh-claude-lively-send:not(:disabled):hover { scale: 1.1; }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) button.dsh-claude-lively-send:disabled { scale: .96; }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) button.dsh-claude-lively-send:not(:disabled):hover { scale: 1.04; }
 body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) button.dsh-claude-lively-send:not(:disabled):hover svg { translate: 1px -2px; transition: translate var(--dsh-claude-duration-open) var(--dsh-claude-ease-spring); }
 body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"])[data-dsh-claude-lively-running] button.dsh-claude-lively-send { animation: dsh-claude-lively-ring var(--dsh-claude-period-pulse) var(--dsh-claude-ease-out) infinite; }
 
@@ -19,20 +19,19 @@ body[data-dsh-claude-style][data-dsh-claude-liveliness][data-ds-dark-theme] :is(
 
 /* Scrolling text dissolves at the edges instead of being cut. */
 body[data-dsh-claude-style][data-dsh-claude-liveliness] [data-slot="sidebar"] [data-sidebar-scrollport] { mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 18px), transparent); }
-body[data-dsh-claude-style][data-dsh-claude-liveliness] [data-conversation-scroll] { mask-image: linear-gradient(transparent, #000 20px); }
 
 /* Switches stretch as they travel. */
 body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) [role="switch"] > span { transition: translate var(--dsh-claude-duration-enter) var(--dsh-claude-ease-recoil), transform var(--dsh-claude-duration-enter) var(--dsh-claude-ease-recoil), scale var(--dsh-claude-duration-feedback) var(--dsh-claude-ease-spring); }
-body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) [role="switch"]:active > span { scale: 1.35 0.85; }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) [role="switch"]:active > span { scale: 1.14 .94; }
 
 /* A press ripples outward. */
-body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) button:not(:disabled):not([data-disclosure-row]):active { box-shadow: 0 0 0 4px color-mix(in srgb, var(--dsw-alias-brand-primary) 22%, transparent); }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) button:not(:disabled):not([data-disclosure-row]):active { box-shadow: 0 0 0 2px color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent); }
 
 /* Highlighting settles into its colours, and the language tag clicks into place. */
 body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) .md-code-block pre span { transition: color var(--dsh-claude-duration-reveal) linear; }
-body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) .md-code-block [data-code-block-banner] { animation: dsh-claude-lively-tab var(--dsh-claude-duration-surface) var(--dsh-claude-ease-recoil) backwards; }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) .md-code-block [data-code-block-banner] { animation: dsh-claude-lively-tab var(--dsh-claude-duration-surface) var(--dsh-claude-ease-settle) backwards; }
 
-@keyframes dsh-claude-lively-tab { from { translate: -18px 0; opacity: 0; } }
+@keyframes dsh-claude-lively-tab { from { translate: -4px 0; opacity: 0; } }
 
 /* Thinking: rolling preview fades at its edges, the clock holds still, and finishing flashes the edge. */
 body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) [data-variant="think"][data-state="running"] [data-markdown-variant] { mask-image: linear-gradient(transparent, #000 25%, #000 80%, transparent); }

@@ -42,6 +42,9 @@ function mobileHomeScenario() {
     async beforeSend({ page, notes, out }) {
       await page.setViewportSize({ width: 390, height: 844 })
       await page.waitForSelector('section[aria-busy="false"]', { timeout: 30000 })
+      const activity = page.locator('section[aria-busy="false"] > button[aria-expanded]')
+      await activity.click()
+      await page.waitForSelector('section[aria-busy="false"] > button[aria-expanded="true"]')
       await page.waitForFunction(() => document.querySelector('section[aria-busy="false"]')?.querySelector('[aria-label]') !== null, undefined, { timeout: 30000 })
       notes.phone = await read(page)
       for (const scheme of ['light', 'dark']) {

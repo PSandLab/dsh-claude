@@ -11,7 +11,7 @@ export function createMascotVoice() {
   function hop() {
     if (!animates()) return
     for (const mascot of mascots.all()) {
-      mascot.animate([{ translate: '0 0' }, { translate: '0 -12px' }, { translate: '0 0' }], { duration: motionMs('--dsh-claude-duration-enter'), easing: motionEase('--dsh-claude-ease-recoil') })
+      mascot.animate([{ translate: '0 0' }, { translate: '0 -7px' }, { translate: '0 0' }], { duration: motionMs('--dsh-claude-duration-enter'), easing: motionEase('--dsh-claude-ease-out') })
     }
   }
   return {

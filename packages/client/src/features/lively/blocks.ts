@@ -20,6 +20,7 @@ export function installBlocks() {
   const added: HTMLElement[] = []
   const blocks = observeMatches<HTMLElement>(CODE_BLOCK_SELECTOR, () => foldAll())
   function foldAll() {
+    for (let i = added.length - 1; i >= 0; i--) if (!added[i].isConnected) added.splice(i, 1)
     for (const block of blocks.all()) {
       if (block.querySelector(':scope > .dsh-claude-lively-more') !== null || block.closest('[data-streaming]') !== null) continue
       const content = block.querySelector<HTMLElement>(CODE_BLOCK_CONTENT_SELECTOR)
@@ -27,8 +28,10 @@ export function installBlocks() {
       if (lines <= FOLD_LINES) continue
       const button = buildElement('button', 'dsh-claude-lively-more', copy('showMore', { count: String(lines - FOLD_LINES) }))
       button.type = 'button'
+      button.setAttribute('aria-expanded', 'false')
       button.addEventListener('click', () => {
         const folded = block.toggleAttribute(LIVELY_FOLDED_ATTR)
+        button.setAttribute('aria-expanded', String(!folded))
         button.textContent = folded ? copy('showMore', { count: String(lines - FOLD_LINES) }) : copy('showLess')
         if (folded) block.scrollIntoView({ block: 'nearest' })
       })

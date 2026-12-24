@@ -13,7 +13,7 @@ import { samePaint } from '../../fixtures/colour.mjs'
 export default spec({ page: 'chat-fold' }, ({ test }) => {
   for (const scheme of ['light', 'dark']) {
     test('the earlier warm-ink choice becomes the Claude override and a reader scheme keeps its own colour in ' + scheme, async t => {
-      await t.prefs({ palette: 'claude', paletteColors: 'brand', inlineCodeColor: 'palette', paletteSchemes: [], customCode: '' })
+      await t.prefs({ brand: 'claude', palette: 'claude', paletteColors: 'brand', inlineCodeColor: 'palette', paletteSchemes: [], customCode: '' })
       await t.page.evaluate(({ dark, enabled }) => document.body.toggleAttribute(dark, enabled), {
         dark: t.host('shell.dark-theme'), enabled: scheme === 'dark',
       })

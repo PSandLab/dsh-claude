@@ -1,4 +1,11 @@
 {
+  "paperOn": { "zh": "开启纸张纹理", "en": "Enable paper texture" },
+  "paperOff": { "zh": "关闭纸张纹理", "en": "Disable paper texture" },
+  "movePick": { "zh": "移动", "en": "Move" },
+  "runPick": { "zh": "选择", "en": "Select" },
+  "closePick": { "zh": "关闭", "en": "Close" },
+  "lineNumbers": { "zh": "行号", "en": "Line numbers" },
+  "noCommands": { "zh": "没有匹配的命令或会话", "en": "No matching commands or chats" },
   "livelinessTitle": {
     "zh": "活跃程度",
     "en": "Liveliness"

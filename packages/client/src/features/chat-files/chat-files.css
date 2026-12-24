@@ -352,3 +352,43 @@ body[data-dsh-claude-style] .dsh-claude-file-hidden {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+body[data-dsh-claude-style] .dsh-claude-file-trail {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 6px 4px;
+  font: 500 12px/1.6 var(--dsh-claude-font-code);
+  color: var(--dsw-alias-label-secondary);
+}
+body[data-dsh-claude-style] .dsh-claude-file-trail > span { color: var(--dsh-claude-apex); }
+body[data-dsh-claude-style] .dsh-claude-file-trail button {
+  color: inherit;
+  border: none;
+  background: transparent;
+  padding: 2px 4px;
+  border-radius: 5px;
+  cursor: pointer;
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+body[data-dsh-claude-style] .dsh-claude-file-trail button:not(:last-of-type)::after {
+  content: "›";
+  padding-left: 7px;
+  color: var(--dsw-alias-label-secondary);
+}
+body[data-dsh-claude-style] .dsh-claude-file-trail button:last-of-type { color: var(--dsw-alias-label-primary); }
+body[data-dsh-claude-style] .dsh-claude-file-trail button:hover { background: var(--dsh-claude-hover-bg); }
+body[data-dsh-claude-style] :is(.dsh-claude-file-add,.dsh-claude-file-del) {
+  font-variant-numeric: tabular-nums;
+  padding-inline: 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+body[data-dsh-claude-style][data-dsh-claude-motion="full"] .dsh-claude-file-body {
+  animation: dsh-claude-file-unfold var(--dsh-claude-duration-open) var(--dsh-claude-ease-settle);
+}
+@keyframes dsh-claude-file-unfold {
+  from { opacity: .25; translate: 0 -4px; }
+}

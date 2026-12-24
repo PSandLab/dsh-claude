@@ -1,6 +1,6 @@
 /* @composer-gate */
 /* In an active conversation, compress composer to a single-line input card,
-   render send button as an enter symbol ↵ inside the card on the right,
+   render send button as an upward arrow inside the card on the right,
    and display toolbar controls directly underneath on the canvas. */
 
 /* Every rule in this file lists its selector twice. The first form reads
@@ -14,7 +14,7 @@ body[data-dsh-claude-style] [data-composer-card][data-composer-variant="inline"]
 body[data-dsh-claude-style] [data-composer-card][data-composer-variant="inline"]:focus-within,
 body[data-dsh-claude-style] [data-dsh-claude-part~="composer-stack"]:not([data-composer-variant="hero"]) [data-composer-card],
 body[data-dsh-claude-style] [data-dsh-claude-part~="composer-stack"]:not([data-composer-variant="hero"]) [data-composer-card]:focus-within {
-  --dsh-claude-input-corner-radius: 14px;
+  --dsh-claude-input-corner-radius: 16px;
   --dsh-claude-input-frame-stroke: 0px;
   background: transparent;
   border: none;
@@ -211,7 +211,7 @@ body[data-dsh-claude-style] [data-dsh-claude-part~="composer-stack"]:not([data-c
   max-width: 100%;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 7px 36px 7px 14px;
+  padding: 11px 46px 11px 14px;
   margin: 0;
   position: relative;
   z-index: 2;
@@ -319,7 +319,8 @@ body[data-dsh-claude-style] [data-dsh-claude-part~="composer-stack"]:not([data-c
   max-width: 100%;
   box-sizing: border-box;
   font-size: calc(14px * var(--dsh-claude-interface-font-scale, 1));
-  color: var(--dsw-alias-label-caption);
+  color: var(--dsw-alias-label-secondary);
+  transition: opacity var(--dsh-claude-timing-feedback);
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
@@ -333,8 +334,8 @@ body[data-dsh-claude-style] [data-dsh-claude-part~="composer-stack"]:not([data-c
   position: absolute;
   /* Anchor the center of the 26px control to the input line. dsh-mobile
      expands its touch target to 44px; the extra area grows equally on both sides. */
-  bottom: calc(var(--dsh-claude-composer-toolbar-height, 28px) + 25px);
-  right: 21px;
+  bottom: calc(var(--dsh-claude-composer-toolbar-height, 28px) + 29px);
+  right: 24px;
   translate: 50% 50%;
   top: auto;
   left: auto;
@@ -371,17 +372,15 @@ body[data-dsh-claude-style] [data-dsh-claude-part~="composer-stack"]:not([data-c
 body[data-dsh-claude-style] [data-composer-card][data-composer-variant="inline"] button[data-dsh-claude-control="send"] :is(svg, [data-dsh-claude-part~="row-chevron"], span) {
   display: none;
 }
-/* The return glyph is drawn, as Claude Code draws it: a short stub along the
-   top, down the right side, and back along the bottom to a left arrowhead, in
-   crisp 1.5px square-cornered strokes filled with the button's own colour. */
+
 body[data-dsh-claude-style] [data-composer-card][data-composer-variant="inline"] button[data-dsh-claude-control="send"]::after,
 body[data-dsh-claude-style] [data-dsh-claude-part~="composer-stack"]:not([data-composer-variant="hero"]) [data-composer-card] button[data-dsh-claude-control="send"]::after {
   content: "";
   width: 16px;
   height: 16px;
   background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='miter'%3E%3Cpath d='M8 3.75h5.25v7H3M6 7.75l-3 3 3 3'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='miter'%3E%3Cpath d='M8 3.75h5.25v7H3M6 7.75l-3 3 3 3'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='miter'%3E%3Cpath d='M8 13V3M3 8l5-5 5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='miter'%3E%3Cpath d='M8 13V3M3 8l5-5 5 5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 body[data-dsh-claude-style] [data-composer-card][data-composer-variant="inline"] button[data-dsh-claude-control="send"]:not(:disabled):hover,
 body[data-dsh-claude-style] [data-dsh-claude-part~="composer-stack"]:not([data-composer-variant="hero"]) [data-composer-card] button[data-dsh-claude-control="send"]:not(:disabled):hover {

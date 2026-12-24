@@ -110,8 +110,8 @@ body[data-dsh-claude-style] .dsh-claude-lively-glide {
   left: 0;
   pointer-events: none;
   border-radius: 8px;
-  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 10%, transparent);
-  transition: transform var(--dsh-claude-duration-open) var(--dsh-claude-ease-spring), height var(--dsh-claude-duration-open) var(--dsh-claude-ease-spring);
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 5%, transparent);
+  transition: transform var(--dsh-claude-duration-open) var(--dsh-claude-ease-settle), height var(--dsh-claude-duration-open) var(--dsh-claude-ease-spring);
 }
 
 /* Markdown structure draws itself in while the answer is still arriving. */
@@ -157,9 +157,81 @@ body[data-dsh-claude-style][data-dsh-claude-liveliness] [data-slot="sidebar"] [d
 
 /* A slow wash of the accent behind the new-conversation page. */
 body[data-dsh-claude-style] .dsh-claude-lively-ambient {
-  background: radial-gradient(ellipse 60% 45% at 50% 55%, color-mix(in srgb, var(--dsw-alias-brand-primary) 7%, transparent), transparent);
+  background: radial-gradient(ellipse 60% 45% at 50% 55%, color-mix(in srgb, var(--dsw-alias-brand-primary) 3%, transparent), transparent);
 }
 
 body[data-dsh-claude-style][data-dsh-claude-lively-zen] :is(.dsh-claude-turn-rail, .dsh-claude-crab, .dsh-claude-whalegirl) {
   opacity: 0.15;
+}
+
+body[data-dsh-claude-style] [data-code-block-banner] button:is(.dsh-claude-lively-numbers, .dsh-claude-lively-shot) {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: 550 14px/1 var(--dsh-claude-font-code);
+  cursor: pointer;
+}
+body[data-dsh-claude-style] [data-code-block-banner] button:is(.dsh-claude-lively-numbers, .dsh-claude-lively-shot):hover {
+  background: var(--dsh-claude-hover-bg);
+  color: var(--dsw-alias-label-primary);
+}
+body[data-dsh-claude-style] [data-code-block-banner] button.dsh-claude-lively-numbers[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 13%, transparent);
+  color: var(--dsh-claude-apex);
+}
+body[data-dsh-claude-style] .md-code-block pre code { counter-reset: dsh-line; }
+body[data-dsh-claude-style] .md-code-block.dsh-claude-lively-numbered {
+  --dsh-claude-number-display: inline-block;
+}
+body[data-dsh-claude-style][data-dsh-claude-liveliness] .md-code-block pre code > .line::before {
+  counter-increment: dsh-line;
+  content: counter(dsh-line);
+  display: var(--dsh-claude-number-display, none);
+  width: 4.5ch;
+  box-sizing: border-box;
+  padding-right: 1.5ch;
+  color: var(--dsw-alias-label-secondary);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+body[data-dsh-claude-style] [data-code-block-banner] button { position: relative; }
+body[data-dsh-claude-style] .dsh-claude-lively-check {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: var(--dsw-alias-bg-layer-2);
+  animation: dsh-claude-copy-tick var(--dsh-claude-duration-burst) var(--dsh-claude-ease-settle);
+}
+body[data-dsh-claude-style] .dsh-claude-lively-check::after {
+  content: "";
+  position: absolute;
+  inset: 27% 40%;
+  border: solid var(--dsw-alias-brand-primary);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+@keyframes dsh-claude-copy-tick {
+  from { clip-path: inset(0 100% 0 0); }
+  30%, 80% { clip-path: inset(0); opacity: 1; }
+  to { opacity: 0; }
+}
+body[data-dsh-claude-style] [data-diff] {
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 0 0 1px var(--dsw-alias-border-l1);
+}
+body[data-dsh-claude-style] [data-diff] > div > div:hover {
+  box-shadow: inset 3px 0 var(--dsw-alias-brand-primary);
+}
+body[data-dsh-claude-style] [data-dsh-claude-part~="markdown"] :is([data-dsh-claude-part~="file-mention"], [data-dsh-claude-part~="file-link"]) {
+  background-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 7%, transparent);
+  border-radius: 5px;
+  padding-inline: .28em;
 }

@@ -241,16 +241,16 @@ export default {
         return found === undefined ? null : found.top
       }
       return top('greeting') !== null && top('panel') !== null && top('card') !== null &&
-        top('greeting') < top('panel') && top('panel') < top('card')
+        top('greeting') < top('card') && top('card') < top('panel')
     }
-    check('a hero slot anchor that draws a box still takes its place, so the card stays under the panel instead of the greeting',
+    check('a hero slot anchor that draws a box still takes its place, so the composer sits between the greeting and activity',
       r.stackOrder !== undefined && bandPlaced(r.stackOrder.narrow) && bandPlaced(r.stackOrder.wide),
       JSON.stringify(r.stackOrder))
     const anchored = (entry, hasRow) => entry !== undefined && entry !== null &&
       entry.panelDisplay === 'flex' &&
-      Math.abs(entry.cardBottomGap) <= 2 &&
-      (hasRow ? entry.panelTop < entry.rowTop && entry.rowTop < entry.cardTop : entry.panelTop < entry.cardTop)
-    check('the studio card rests on the bottom edge of a full-height stack with or without a context row and across extra wrappers',
+      entry.cardBottomGap > 0 && entry.cardTop > 0 &&
+      (hasRow ? entry.rowTop < entry.cardTop && entry.cardTop < entry.panelTop : entry.cardTop < entry.panelTop)
+    check('the studio card precedes the activity panel with or without a context row and across extra wrappers',
       r.bottomAnchor !== undefined &&
         anchored(r.bottomAnchor.standard, true) &&
         anchored(r.bottomAnchor.noRow, false) &&

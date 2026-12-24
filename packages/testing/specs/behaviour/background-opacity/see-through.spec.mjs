@@ -75,10 +75,10 @@ export default spec({ page: 'desktop', bands: ['wide'] }, ({ test }) => {
     const page = await read(t)
     t.expectThat.equal(page.attribute, null, 'no opacity mark at the default')
     t.expectThat.equal(page.property, '', 'no opacity property at the default')
-    t.expectThat.equal(page.body, 'rgb(255, 255, 255)', 'the body keeps its white canvas')
-    t.expectThat.equal(page.sidebar, 'rgb(250, 250, 250)', 'the sidebar keeps its plate')
-    t.expectThat.equal(page.conversation, 'rgb(255, 255, 255)', 'the conversation keeps its canvas')
-    t.expectThat.equal(page.html, 'rgb(255, 255, 255)', 'the document keeps its canvas')
+    t.expectThat.equal(page.body, 'rgb(250, 249, 246)', 'the body keeps its paper canvas')
+    t.expectThat.equal(page.sidebar, 'rgb(243, 242, 238)', 'the sidebar keeps its plate')
+    t.expectThat.equal(page.conversation, 'rgb(250, 249, 246)', 'the conversation keeps its canvas')
+    t.expectThat.equal(page.html, 'rgb(250, 249, 246)', 'the document keeps its canvas')
   })
 
   test('at 50 the canvas and both columns mix toward transparent', async (t) => {
@@ -87,16 +87,16 @@ export default spec({ page: 'desktop', bands: ['wide'] }, ({ test }) => {
     const page = await read(t)
     t.expectThat.equal(page.attribute, '50', 'the percentage reaches the body')
     t.expectThat.equal(page.property, '0.5', 'the percentage projects into the property')
-    t.expectThat.equal(page.body, 'color(srgb 1 1 1 / 0.5)', 'the body is half transparent')
-    t.expectThat.equal(page.sidebar, 'color(srgb 0.980392 0.980392 0.980392 / 0.5)', 'the sidebar is half transparent')
-    t.expectThat.equal(page.conversation, 'color(srgb 1 1 1 / 0.5)', 'the conversation is half transparent')
+    t.expectThat.equal(page.body, 'color(srgb 0.980392 0.976471 0.964706 / 0.5)', 'the body is half transparent')
+    t.expectThat.equal(page.sidebar, 'color(srgb 0.952941 0.94902 0.933333 / 0.5)', 'the sidebar is half transparent')
+    t.expectThat.equal(page.conversation, 'color(srgb 0.980392 0.976471 0.964706 / 0.5)', 'the conversation is half transparent')
     t.expectThat.equal(page.html, 'rgba(0, 0, 0, 0)', 'the document lets the window through')
   })
 
   test('at 0 the canvas is clear and the shared popover keeps its paint', async (t) => {
     await buildShell(t)
     const before = await read(t)
-    t.expectThat.equal(before.popover, 'rgb(255, 255, 255)', 'the popover starts opaque')
+    t.expectThat.equal(before.popover, 'rgb(252, 252, 252)', 'the popover starts opaque')
     await t.prefs({ backgroundOpacity: '0' })
     const page = await read(t)
     t.expectThat.equal(page.attribute, '0', 'zero reaches the body')
@@ -112,7 +112,7 @@ export default spec({ page: 'desktop', bands: ['wide'] }, ({ test }) => {
     const page = await read(t)
     t.expectThat.equal(page.attribute, null, '100 removes the mark')
     t.expectThat.equal(page.property, '', '100 removes the property')
-    t.expectThat.equal(page.body, 'rgb(255, 255, 255)', 'the canvas is opaque again')
+    t.expectThat.equal(page.body, 'rgb(250, 249, 246)', 'the canvas is opaque again')
   })
 
   test('out-of-range and unreadable values follow the row semantics', async (t) => {
@@ -123,7 +123,7 @@ export default spec({ page: 'desktop', bands: ['wide'] }, ({ test }) => {
     await t.prefs({ backgroundOpacity: 'big' })
     const page = await read(t)
     t.expectThat.equal(page.attribute, null, 'an unreadable value reads as 100')
-    t.expectThat.equal(page.body, 'rgb(255, 255, 255)', 'the page stays opaque')
+    t.expectThat.equal(page.body, 'rgb(250, 249, 246)', 'the page stays opaque')
   })
 
   test('the DeepSeek card mixes both schemes and restores its opaque fills', async (t) => {
@@ -162,8 +162,8 @@ export default spec({ page: 'desktop', bands: ['wide'] }, ({ test }) => {
     await setDark(t, true)
     await t.prefs({ backgroundOpacity: '50' })
     const page = await read(t)
-    t.expectThat.equal(page.body, 'color(srgb 0.0980392 0.0980392 0.0980392 / 0.5)', 'the dark body is half transparent')
-    t.expectThat.equal(page.sidebar, 'color(srgb 0.121569 0.121569 0.121569 / 0.5)', 'the dark sidebar is half transparent')
+    t.expectThat.equal(page.body, 'color(srgb 0.113725 0.109804 0.101961 / 0.5)', 'the dark body is half transparent')
+    t.expectThat.equal(page.sidebar, 'color(srgb 0.137255 0.133333 0.12549 / 0.5)', 'the dark sidebar is half transparent')
     await setDark(t, false)
     t.expectThat.equal((await read(t)).attribute, '50', 'the preference survives the scheme switch')
   })

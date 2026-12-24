@@ -74,6 +74,8 @@ const THEME_SHEETS = [
   { file: 'theme/table-scroll-shadow.css', rank: 56 },
   { file: 'theme/hero.css', rank: 70 },
   { file: 'theme/sidebar.css', rank: 110 },
+  { file: 'theme/navigation.css', rank: 391 },
+  { file: 'theme/reading.css', rank: 392 },
   { file: 'theme/third-party.css', rank: 300 },
   { file: 'shared/page-scale.css', rank: 390 },
   // Last: the page on a wallpaper restates what the features paint on the shell

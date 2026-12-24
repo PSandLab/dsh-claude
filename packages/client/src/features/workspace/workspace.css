@@ -37,10 +37,12 @@ body[data-dsh-claude-style] .dsh-claude-ws-menu-trigger {
   border-radius: 6px;
   background: transparent;
   font-family: var(--dsw-font-family);
-  font-size: calc(12px * var(--dsh-claude-interface-font-scale, 1));
-  font-weight: 500;
+  font-size: calc(10.5px * var(--dsh-claude-interface-font-scale, 1));
+  font-weight: 620;
+  text-transform: uppercase;
+  letter-spacing: .08em;
   line-height: 16px;
-  color: var(--dsw-alias-label-tertiary, #91888a);
+  color: var(--dsw-alias-label-secondary);
   cursor: pointer;
   transition: background-color var(--dsh-claude-timing-feedback), color var(--dsh-claude-timing-feedback);
 }
@@ -178,3 +180,6 @@ body[data-dsh-claude-style] .dsh-claude-ws-archived-empty {
   font-size: 13px;
   color: var(--dsw-alias-label-tertiary, #b2acad);
 }
+
+body[data-dsh-claude-style][data-dsh-claude-motion="full"] .dsh-claude-ws-menu-caret { transition: rotate var(--dsh-claude-duration-open) var(--dsh-claude-ease-settle); }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"] .dsh-claude-ws-menu-trigger[data-open="true"] .dsh-claude-ws-menu-caret { rotate: 180deg; }

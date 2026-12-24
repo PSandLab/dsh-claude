@@ -50,7 +50,7 @@ const SELECTION_PROPERTY = surface.property('question-card.selection')
 const SUBMIT_SHORTCUT = surface('question-card.submit-shortcut')
 
 /** The canvas the seat paints its bar with, in the Claude palette. */
-const CANVAS = 'rgb(255, 255, 255)'
+const CANVAS = 'rgb(250, 249, 246)'
 /** The shell's mark for the dark theme, which the skin's dark tokens hang off. */
 const DARK_ATTR = host('shell.dark-theme')
 

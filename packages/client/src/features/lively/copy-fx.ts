@@ -9,7 +9,7 @@ export function installCopyEffects(cheer: () => void) {
   function onClick(event: Event) {
     const button = closestFrom(event.target, `${CODE_BLOCK_BANNER_SELECTOR} button`)
     // The wrap toggle carries a pressed state; the copy button does not.
-    if (button === null || button.hasAttribute('aria-pressed')) return
+    if (button === null || button.hasAttribute('aria-pressed') || button.classList.contains('dsh-claude-lively-shot')) return
     const banner = button.closest<HTMLElement>(CODE_BLOCK_BANNER_SELECTOR)
     const source = button.closest(CODE_BLOCK_SELECTOR)?.querySelector(CODE_BLOCK_CONTENT_SELECTOR)?.textContent
     if (banner === null || source === undefined || source === null) return
@@ -24,6 +24,10 @@ export function installCopyEffects(cheer: () => void) {
     document.body.appendChild(note)
     note.addEventListener('animationend', () => note.remove())
     if (!animates()) return
+    const tick = buildElement('span', 'dsh-claude-lively-check')
+    tick.setAttribute('aria-hidden', 'true')
+    tick.addEventListener('animationend', () => tick.remove(), { once: true })
+    button.appendChild(tick)
     const sheen = buildElement('span', 'dsh-claude-lively-sheen')
     sheen.setAttribute('aria-hidden', 'true')
     banner.appendChild(sheen)

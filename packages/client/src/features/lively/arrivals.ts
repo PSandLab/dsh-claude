@@ -28,7 +28,7 @@ function slideIn(element: HTMLElement, index: number, axis: 'X' | 'Y', distance:
     { opacity: 1, transform: `translate${axis}(0)` },
   ], {
     duration: motionMs('--dsh-claude-duration-enter'),
-    delay: Math.min(index, 12) * motionMs('--dsh-claude-duration-hint-exit'),
+    delay: Math.min(index, 5) * .35 * motionMs('--dsh-claude-duration-hint-exit'),
     easing: motionEase('--dsh-claude-ease-spring'),
     fill: 'backwards',
   })
@@ -37,8 +37,8 @@ function slideIn(element: HTMLElement, index: number, axis: 'X' | 'Y', distance:
 /** Sidebar rows slide in, tool rows drop in, and a tool settling pops or shakes. */
 export function installArrivals() {
   const stops = [
-    onArrival(SESSION_ROW_SELECTOR, (row, index) => slideIn(row, index, 'X', -14)),
-    onArrival(CHAT_CALL_TOOL_SELECTOR, (row, index) => slideIn(row, index, 'Y', 10)),
+    onArrival(SESSION_ROW_SELECTOR, (row, index) => slideIn(row, index, 'X', -6)),
+    onArrival(CHAT_CALL_TOOL_SELECTOR, (row, index) => slideIn(row, index, 'Y', 5)),
     subscribeMutations(document.body, { attributes: true, subtree: true, attributeFilter: [TOOL_STATE_ATTRIBUTE] }, (records) => {
       if (!animates()) return
       for (const record of records) {
@@ -47,7 +47,7 @@ export function installArrivals() {
         const state = tool.getAttribute(TOOL_STATE_ATTRIBUTE)
         const frames = state === 'error'
           ? [0, -7, 6, -4, 2, 0].map((x) => ({ transform: `translateX(${x}px)` }))
-          : state === 'ok' ? [{ transform: 'scale(1)' }, { transform: 'scale(1.025)' }, { transform: 'scale(1)' }] : null
+          : state === 'ok' ? [{ transform: 'scale(1)' }, { transform: 'scale(1.008)' }, { transform: 'scale(1)' }] : null
         if (frames !== null) tool.animate(frames, { duration: motionMs('--dsh-claude-duration-enter'), easing: motionEase('--dsh-claude-ease-standard') })
       }
     }),

@@ -20,17 +20,31 @@ export function installNavigationEffects() {
     if (flow !== null) tween(flow, [{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], '--dsh-claude-duration-surface', '--dsh-claude-ease-settle')
   })
 
+  let slide: Animation | null = null
   function onPick(event: Event) {
     const row = closestFrom<HTMLElement>(event.target, SESSION_ROW_SELECTOR)
-    const header = document.querySelector(HEADER_TITLE_SELECTOR)
-    if (row === null || header === null || row.getAttribute('aria-selected') === 'true' || closestFrom(event.target, 'button') !== null || !animates()) return
+    if (!row || !animates() || closestFrom(event.target, 'button, input') !== null) return
+    const selected = rows.all().find(item => item.matches('[aria-selected="true"], [data-dsh-claude-part~="row-selected"]'))
+    if (selected === row) return
     const from = row.getBoundingClientRect()
+    if (selected) {
+      const delta = selected.getBoundingClientRect().top - from.top
+      slide?.cancel()
+      if (Math.abs(delta) < window.innerHeight) {
+        slide = tween(row, [
+          { translate: `0 ${delta}px`, opacity: .4 },
+          { translate: '0 0', opacity: 1 },
+        ], '--dsh-claude-duration-open', '--dsh-claude-ease-settle', { pseudoElement: '::before' })
+      }
+    }
+    const header = document.querySelector(HEADER_TITLE_SELECTOR)
+    if (!header) return
     const to = header.getBoundingClientRect()
     const flier = buildElement('span', 'dsh-claude-lively-flier', row.querySelector('[data-dsh-claude-part~="row-title"]')?.textContent ?? '')
     flier.style.left = `${from.left + 24}px`
     flier.style.top = `${from.top + 6}px`
     document.body.appendChild(flier)
-    const run = tween(flier, [{ translate: '0 0', opacity: 1 }, { translate: `${to.left - from.left - 24}px ${to.top - from.top}px`, opacity: 0.2 }], '--dsh-claude-duration-surface', '--dsh-claude-ease-in-out')
+    const run = tween(flier, [{ translate: '0 0', opacity: 1 }, { translate: `${to.left - from.left - 24}px ${to.top - from.top}px`, opacity: 0 }], '--dsh-claude-duration-surface', '--dsh-claude-ease-in-out')
     if (run === null) flier.remove()
     else run.onfinish = () => flier.remove()
   }
@@ -90,6 +104,7 @@ export function installNavigationEffects() {
   document.addEventListener('pointerdown', onPick, true)
   document.addEventListener('pointerdown', onPoint, true)
   return () => {
+    slide?.cancel()
     sessions()
     theme()
     rows.release()

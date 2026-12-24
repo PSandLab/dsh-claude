@@ -1,4 +1,4 @@
-/* The six stat cells, Claude Code's blue heat grid, and the yardstick line under
+/* The six stat cells, the activity grid, and the yardstick line under
    it. The shell (the panel frame, its head and the tab pills) is home-panel.css. */
 
 body[data-dsh-claude-style] .dsh-claude-home-stats {
@@ -14,9 +14,9 @@ body[data-dsh-claude-style] .dsh-claude-home-stat {
   gap: 2px;
   box-sizing: border-box;
   min-width: 0;
-  padding: 5px 8px;
+  padding: 9px 10px;
   border-radius: 8px;
-  background: color-mix(in srgb, var(--dsw-alias-label-primary, #161616) 15%, var(--dsw-alias-bg-layer-2, #ffffff));
+  background: color-mix(in srgb, var(--dsw-alias-label-primary, #161616) 4%, var(--dsw-alias-bg-layer-2, #ffffff));
 }
 
 body[data-dsh-claude-style] .dsh-claude-home-stat-label {
@@ -30,10 +30,9 @@ body[data-dsh-claude-style] .dsh-claude-home-stat-label {
 
 body[data-dsh-claude-style] .dsh-claude-home-stat-value {
   color: var(--dsw-alias-label-primary, #161616);
-  /* Claude's tile keeps the figure barely above its own label: 13px bold, which
-     is also what lets a long model id such as deepseek-v4.1-flash sit on one
-     line instead of being cut off. */
-  font-size: 13px;
+
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
   line-height: 18px;
   white-space: nowrap;
@@ -71,16 +70,10 @@ body[data-dsh-claude-style] .dsh-claude-home-heat {
   contain: layout style;
 }
 
-/* Claude Code's heat grid is a blue data ramp, not the brand ember: the empty
-   cell is the neutral base tone, and each level mixes the data blue into that
-   same tone by its share of the ramp (constants.ts's HOME_HEAT_RAMP; the build
-   writes one rule per level, scripts/build/feature-sheets.mjs). Mixing into the
-   empty tone keeps every level at least as solid as an empty day, so the
-   faintest level reads as a tinted empty cell and never as a hole. The Models
-   chart uses its own categorical tokens; the heat grid keeps this one ramp. */
+
 body[data-dsh-claude-style] .dsh-claude-home-heat {
-  --dsh-claude-heat-ink: var(--dsh-claude-data-ink);
-  --dsh-claude-heat-empty: color-mix(in srgb, var(--dsw-alias-label-primary, #161616) 11%, transparent);
+  --dsh-claude-heat-ink: var(--dsw-alias-brand-primary);
+  --dsh-claude-heat-empty: color-mix(in srgb, var(--dsw-alias-label-primary, #161616) 6%, transparent);
 }
 
 body[data-dsh-claude-style] .dsh-claude-home-heat-cell {
@@ -145,4 +138,19 @@ body[data-dsh-claude-style] .dsh-claude-home-heat[data-skeleton] .dsh-claude-hom
    the heat grid follows the panel on its own. */
 body[data-dsh-claude-style][data-dsh-claude-page-under-768] .dsh-claude-home-stats {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+body[data-dsh-claude-style][data-dsh-claude-motion="full"] .dsh-claude-home-heat-cell {
+  transition: scale var(--dsh-claude-timing-feedback), background-color var(--dsh-claude-duration-open) var(--dsh-claude-ease-settle);
+}
+body[data-dsh-claude-style][data-dsh-claude-motion="full"] .dsh-claude-home-heat-cell:hover {
+  scale: 1.12;
+  outline: 1px solid var(--dsh-claude-apex);
+}
+body[data-dsh-claude-style][data-dsh-claude-motion="full"] .dsh-claude-home-detail:not([hidden]) .dsh-claude-home-heat {
+  animation: dsh-claude-heat-open var(--dsh-claude-duration-enter) var(--dsh-claude-ease-settle);
+}
+@keyframes dsh-claude-heat-open {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
 }

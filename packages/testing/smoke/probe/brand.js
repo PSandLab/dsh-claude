@@ -55,7 +55,7 @@
       var preset = function (ink) {
         var record = { id: 'company', name: 'Company', mark: '@managed/mark-light', wordmark: '@managed/wordmark-light' }
         if (ink !== 'original') record.ink = ink
-        return { brandingPreset: 'company', brandingPresets: [record] }
+        return { brand: 'claude', brandingPreset: 'company', brandingPresets: [record] }
       }
       window.__pushForm(preset('original'))
       // The parts land on the pass after the subtree arrives (D3).

@@ -17,7 +17,7 @@ test.each(['light', 'dark'])('%s unread and awaiting colors stay semantic when t
     const view = mount('done')
     view.row.style.setProperty('--dsw-alias-brand-primary', accent)
     view.sync()
-    expect(getComputedStyle(view.dot as Element).color).toBe('rgb(42, 120, 214)')
+    expect(getComputedStyle(view.dot as Element).color).toBe(scheme === 'dark' ? 'rgb(228, 139, 104)' : 'rgb(193, 91, 56)')
     view.dot?.setAttribute(SESSION_PHASE_ATTRIBUTE, 'warning')
     view.sync()
     expect(getComputedStyle(view.dot as Element).color).toBe('rgb(250, 178, 25)')

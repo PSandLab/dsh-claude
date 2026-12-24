@@ -29,7 +29,7 @@ export default {
     check('加载点由四个合成圆点组成：当前活动状态对应三或四个可见圆点、几何有效、颜色取品牌主色，Web Animations 只在可见圆点上运行',
       loader.shown === true && STATES.includes(loader.state) && loader.dots === STATE_DOTS[loader.state] &&
         poses.length === 4 && visiblePoses.length === loader.dots && poses.every(finitePose) &&
-        visiblePoses.every((pose) => numeric(pose.scale).every((one) => one > 0.2)) && loader.fill === 'rgb(217, 119, 87)' &&
+        visiblePoses.every((pose) => numeric(pose.scale).every((one) => one > 0.2)) && loader.fill === 'rgb(201, 100, 66)' &&
         loader.shadow === 'none' && loader.animations === loader.dots &&
         loader.width === 18 && loader.height === 14 && working.whaleShown === false,
       JSON.stringify({ loader, whaleShown: working.whaleShown }))

@@ -106,10 +106,10 @@ test('the caret switch reads the retired explicit-moves tier as on', () => {
   expect(clampPrefs({ caretMotion: 'move' }).caretMotion).toBe(PREF_DEFAULTS.caretMotion)
 })
 
-test('the brand stored under its earlier name lands on its choice, anything else on Claude', () => {
+test('the brand stored under its earlier name lands on its choice, unknown values use DeepSeek', () => {
   expect(clampPrefs({ brand: BRAND_DEEPSEEK }).brand).toBe(BRAND_DEEPSEEK)
   expect(clampPrefs({ brand: BRAND_DEEPSEEK_LEGACY }).brand).toBe(BRAND_DEEPSEEK)
-  expect(clampPrefs({ brand: 'anthropic' }).brand).toBe(BRAND_CLAUDE)
+  expect(clampPrefs({ brand: 'anthropic' }).brand).toBe(BRAND_DEEPSEEK)
 })
 
 test('the hover-open preference takes its earlier boolean shape', () => {
@@ -178,7 +178,7 @@ test('a stored accent moves into the custom scheme, keeping its colour, and the 
   expect(migrated.paletteSchemes.map(entry => parsePaletteScheme(entry, PALETTE_PRESETS))).toEqual([{ id: 'custom', name: '', base: 'claude', accent: '#1a7f5a' }])
   expect(clampPrefs({ brandAccent: '#abc' }).paletteSchemes).toEqual([])
   expect(clampPrefs({ brandAccent: 'red' }).paletteSchemes).toEqual([])
-  expect(clampPrefs({}).paletteColors).toBe('brand')
+  expect(clampPrefs({}).paletteColors).toBe('claude')
   expect(clampPrefs({ paletteColors: 'claude' }).paletteColors).toBe('claude')
   expect(clampPrefs({ paletteColors: 'deepseek' }).paletteColors).toBe('deepseek')
 })
@@ -190,8 +190,9 @@ test('the custom images keep their own colours unless the text colour is chosen'
 })
 
 test('"follow the brand" puts the crab under Claude and Deepy under DeepSeek; a fixed choice stands', () => {
-  expect(resolveMascot(clampPrefs({ brand: BRAND_CLAUDE }))).toBe(MASCOT_CRAB)
-  expect(resolveMascot(clampPrefs({ brand: BRAND_DEEPSEEK }))).toBe(MASCOT_DEEPY)
+  expect(resolveMascot(clampPrefs({}))).toBe(MASCOT_CRAB)
+  expect(resolveMascot(clampPrefs({ brand: BRAND_CLAUDE, mascot: 'brand' }))).toBe(MASCOT_CRAB)
+  expect(resolveMascot(clampPrefs({ brand: BRAND_DEEPSEEK, mascot: 'brand' }))).toBe(MASCOT_DEEPY)
   expect(resolveMascot(clampPrefs({ brand: BRAND_DEEPSEEK, mascot: MASCOT_CRAB }))).toBe(MASCOT_CRAB)
   expect(resolveMascot(clampPrefs({ mascot: MASCOT_OFF }))).toBe(MASCOT_OFF)
 })

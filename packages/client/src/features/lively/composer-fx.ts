@@ -38,10 +38,14 @@ export function installComposerEffects() {
     for (const entry of entries) {
       const card = entry.target as HTMLElement
       const next = card.offsetHeight
-      // The card's own animation changes its height again; only a settled change starts one.
-      if (height !== 0 && next !== height && card.getAnimations().every((running) => running.id !== 'lively-resize')) {
-        const run = tween(card, [{ height: `${height}px` }, { height: `${next}px` }])
-        if (run !== null) run.id = 'lively-resize'
+      // Animate the displacement without resizing the observed box inside the
+      // observer. The editor keeps its natural height and caret coordinates.
+      if (height && next && height !== next) {
+        const shift = Math.max(-12, Math.min(12, next - height))
+        const prior = card.getAnimations().find(run => run.id === 'lively-resize')
+        prior?.cancel()
+        const run = tween(card, [{ translate: `0 ${shift}px` }, { translate: '0 0' }], '--dsh-claude-duration-open', '--dsh-claude-ease-settle')
+        if (run) run.id = 'lively-resize'
       }
       height = next
     }

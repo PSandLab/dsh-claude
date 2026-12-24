@@ -55,7 +55,7 @@ export default spec({ page: 'chat-fold' }, ({ test }) => {
   for (const appearance of ['light', 'dark']) {
     test(`the scheme's text seed changes only text in ${appearance}`, async (t) => {
       const expectedText = appearance === 'light' ? '#404040' : '#b8b8b8'
-      const expectedCanvas = appearance === 'light' ? '#ffffff' : '#191919'
+      const expectedCanvas = appearance === 'light' ? '#faf9f6' : '#1d1c1a'
       await setScheme(t, appearance === 'dark', { text: { light: '#404040', dark: '#b8b8b8' } })
       t.expectThat.equal(await samePaint(t, `var(${TEXT_PROPERTY})`, expectedText), true, 'the text seed reaches primary text')
       t.expectThat.equal(await samePaint(t, `var(${CANVAS_PROPERTY})`, expectedCanvas), true, 'the text seed leaves the canvas alone')

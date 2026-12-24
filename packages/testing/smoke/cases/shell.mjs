@@ -2,17 +2,17 @@ import { same, check, basicChecks, commonChecks } from './_shared.mjs'
 
 /** The shell surfaces a wallpaper plugin shows through, and what the Claude palette paints them */
 const CLAUDE_SHELL = ['body', 'sidebar', 'conversation']
-const CLAUDE_FILLS = [['body', 'rgb(255, 255, 255)'], ['sidebar', 'rgb(250, 250, 250)'], ['conversation', 'rgb(255, 255, 255)']]
+const CLAUDE_FILLS = [['body', 'rgb(250, 249, 246)'], ['sidebar', 'rgb(243, 242, 238)'], ['conversation', 'rgb(250, 249, 246)']]
 
 export default {
-  // The skin's own Claude palette: the white and near-black canvases, the clay
+  // The skin's own Claude palette: the paper and charcoal canvases, the clay
   // accent and the card fill, read from the live custom properties.
   brand(r) {
     basicChecks(r)
     const palette = r.claudePalette || {}
     check('the Claude brand keeps its white and near-black canvases and the clay accent',
-      palette.canvas === 'rgb(255, 255, 255)' && palette.accent === '#d97757' && !!palette.dark &&
-        palette.dark.canvas === 'rgb(25, 25, 25)' && palette.dark.accent === '#d97757' && palette.dark.card === '#232323',
+      palette.canvas === 'rgb(250, 249, 246)' && palette.accent === '#c96442' && !!palette.dark &&
+        palette.dark.canvas === 'rgb(29, 28, 26)' && palette.dark.accent === '#c96442' && palette.dark.card === '#272624',
       JSON.stringify(palette))
     const deepseek = r.deepseekPalette || {}
     check('the DeepSeek brand paints a pale blue-white light shell and keeps its blue-black dark shell',
@@ -61,7 +61,7 @@ export default {
       JSON.stringify({ accented, accentRgb }))
     const cleared = brand.cleared || {}
     check('clearing the accent hands the brand\'s own accent back, and the images return to their own colours',
-      cleared.accent === '#d97757' && cleared.tintAttr === null && cleared.mark.image.includes(markUrl),
+      cleared.accent === '#c96442' && cleared.tintAttr === null && cleared.mark.image.includes(markUrl),
       JSON.stringify(cleared))
     check('teardown takes the custom brand\'s values off <body>',
       Array.isArray(r.leftBrandProperties) && r.leftBrandProperties.length === 0, JSON.stringify(r.leftBrandProperties))
@@ -392,8 +392,8 @@ export default {
       JSON.stringify(wall))
     const claude = hp.claude || {}
     check('back on Claude the skin\'s palette and faces return',
-      claude.base === '#ffffff' && claude.body === 'rgb(255, 255, 255)' && claude.account === 'rgb(255, 255, 255)' &&
-        claude.popover === 'rgb(255, 255, 255)' && /Anthropic Serif Web Text/.test(claude.heading || ''),
+      claude.base === '#faf9f6' && claude.body === 'rgb(250, 249, 246)' && claude.account === 'rgb(250, 249, 246)' &&
+        claude.popover === 'rgb(252, 252, 252)' && /Anthropic Serif Web Text/.test(claude.heading || ''),
       JSON.stringify(claude))
     const system = hp.system || {}
     check('System sans shares one proportional stack and leaves code monospace',
@@ -408,23 +408,23 @@ export default {
     const wallClaude = hp.claudeWallpaper || {}
     check('with the Claude palette and a wallpaper up the shell stands down under one mask',
       CLAUDE_SHELL.every((key) => wallClaude[key] === 'rgba(0, 0, 0, 0)') && wallClaude.sidebarFill === 'transparent' &&
-        wallClaude.maskPosition === 'fixed' && /^color\(srgb 1 1 1 \/ 0\.86\)$/.test(wallClaude.mask || '') &&
-        wallClaude.html === 'rgb(255, 255, 255)',
+        wallClaude.maskPosition === 'fixed' && /^color\(srgb 0\.980392 0\.976471 0\.964706 \/ 0\.86\)$/.test(wallClaude.mask || '') &&
+        wallClaude.html === 'rgb(250, 249, 246)',
       JSON.stringify(wallClaude))
     check('and the base canvas and the skin\'s own faces keep their fill',
-      wallClaude.base === '#ffffff' && wallClaude.popover === claude.popover && wallClaude.account === claude.account &&
+      wallClaude.base === '#faf9f6' && wallClaude.popover === claude.popover && wallClaude.account === claude.account &&
         wallClaude.search === claude.search,
       JSON.stringify({ wallpaper: wallClaude, claude }))
     const half = hp.halfWallpaper || {}
     check('the background opacity multiplies the wallpaper mask while the cards keep their paint',
-      /^color\(srgb 1 1 1 \/ 0\.43\)$/.test(half.mask || '') && half.popover === claude.popover && half.search === claude.search,
+      /^color\(srgb 0\.980392 0\.976471 0\.964706 \/ 0\.43\)$/.test(half.mask || '') && half.popover === claude.popover && half.search === claude.search,
       JSON.stringify(half))
     const deepseek = hp.deepseekWallpaper || {}
     check('the DeepSeek card uses the same opacity on its wallpaper mask',
-      /^color\(srgb 0\.984314 0\.988235 1 \/ 0\.43\)$/.test(deepseek.mask || '') && deepseek.popover === half.popover,
+      /^color\(srgb 0\.984314 0\.988235 1 \/ 0\.43\)$/.test(deepseek.mask || '') && deepseek.popover === 'rgb(255, 255, 255)',
       JSON.stringify(deepseek))
     check('with the wallpaper gone the skin\'s own fills are back and the mask is lifted',
-      CLAUDE_FILLS.every(([key, value]) => claude[key] === value) && claude.sidebarFill === '#fafafa' &&
+      CLAUDE_FILLS.every(([key, value]) => claude[key] === value) && claude.sidebarFill === '#f3f2ee' &&
         claude.mask === 'rgba(0, 0, 0, 0)',
       JSON.stringify(claude))
     commonChecks(r)

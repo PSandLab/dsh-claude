@@ -8,6 +8,7 @@ import { readPrefs } from '../../core/prefs'
 import { pageHidden, subscribePageHidden } from '../../core/page-visibility'
 import { motionMs } from '../../shared/motion'
 import { HOME_RANGES, createHomeUsage, homePanelData } from './data'
+import { recentConversations, activityButton } from './desk'
 import { createGreetingCopy } from './greeting-copy'
 import { createHeroHeadline } from './hero-headline'
 import { installWorkspaceExecutionMark } from './workspace-mark'
@@ -51,6 +52,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
   let coldSeat: { stack: Element, element: HTMLElement, root: ReactDOM.Root } | null = null
 
   const usage = createHomeUsage(ctx)
+  const Recent = recentConversations(ctx)
   const overview = createHomeOverview()
   const models = createHomeModels()
 
@@ -91,6 +93,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
    * The range filters tiles and models; heat and chart keep their own windows.
    */
   function HomeUsagePanel() {
+    const [expanded, setExpanded] = React.useState(false)
     const state = useUsage()
     const tabState = React.useState('overview')
     const tab = tabState[0]
@@ -136,6 +139,9 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
         [HOME_REVEALING_ATTR]: reveal === 'revealing' ? '' : undefined,
         'aria-busy': state.computing || !data.known ? 'true' : 'false',
       },
+      expanded ? null : React.createElement(Recent),
+      activityButton(data, expanded, setExpanded),
+      React.createElement('div', { className: 'dsh-claude-home-detail', hidden: !expanded },
       React.createElement(
         'div',
         { className: 'dsh-claude-home-panel-head' },
@@ -164,7 +170,7 @@ export function install(ctx: HostContext, ui: FeatureUi<typeof manifest>) {
       ),
       tab === 'models'
         ? React.createElement(models.component, { data })
-        : overview.view(data),
+        : overview.view(data)),
     )
   }
 

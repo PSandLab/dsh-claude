@@ -73,3 +73,9 @@ body[data-dsh-claude-style] .dsh-claude-session-title:focus-visible {
 body[data-dsh-claude-style] .dsh-claude-session-title[aria-invalid="true"] {
   border-color: var(--dsw-alias-state-error-primary, #c0392b);
 }
+
+body[data-dsh-claude-style] .dsh-claude-session-title:focus {
+  border-color: var(--dsh-claude-apex);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent);
+  transition: box-shadow var(--dsh-claude-timing-feedback);
+}

@@ -223,6 +223,7 @@ export function install(ctx: HostContext) {
     // window it was last read at while it has none, and the call's own IN and
     // OUT where neither is available.
     const expandedContent = open ? h('div', { className: CHAT_FILE_BODY_CLASS },
+      linkAvailable && model.filePath ? h(PathTrail, { path: model.filePath, label: chatFileShortenPath(model.filePath, cwd, home), openFile }) : null,
       changedHunks !== null
         ? h(primitives.DiffBlock, { diffs: changedHunks, labels, maxLines: CHAT_DIFF_MAX_LINES, className: CHAT_FILE_DIFF_CLASS })
         : shownRead !== null
@@ -324,4 +325,41 @@ export function install(ctx: HostContext) {
     if (typeof slotsFiber.dispose === 'function') slotsFiber.dispose()
     slotsFiber = null
   }
+}
+
+/** The host opens files only. Ancestors copy their real path, including
+ * the path prefix omitted from the abbreviated label. */
+function PathTrail({ path, label, openFile }: { path: string, label: string, openFile: (name: string) => void }) {
+  const [feedback, setFeedback] = React.useState('')
+  const parts = label.split(/[\\/]/).filter(Boolean)
+  const name = parts.pop() ?? label
+  const pieces = path.split(/[\\/]/)
+  const separator = path.includes('\\') ? '\\' : '/'
+  const start = Math.max(0, pieces.length - 1 - parts.length)
+  const code = name.split('.').pop()?.toLowerCase() ?? ''
+  const icon = /^(ts|js|py|css|tsx|jsx|rs|c|cpp|go|java|swift)$/.test(code) ? '</>' : /^(json|yml|yaml|toml)$/.test(code) ? '{}' : '¶'
+  React.useEffect(() => {
+    if (!feedback) return
+    const timer = window.setTimeout(() => setFeedback(''), motionMs('--dsh-claude-period-pulse'))
+    return () => window.clearTimeout(timer)
+  }, [feedback])
+  return React.createElement('div', { className: 'dsh-claude-file-trail' },
+    React.createElement('span', { 'aria-hidden': true }, icon),
+    parts.map((part, index) => {
+      const prefix = pieces.slice(0, start + index + 1).join(separator)
+      return React.createElement('button', {
+        key: prefix, type: 'button', title: copy('copyPath') + ' · ' + prefix,
+        onClick: async () => {
+          try {
+            await navigator.clipboard.writeText(prefix)
+            setFeedback(copy('pathCopied'))
+          } catch {
+            setFeedback(copy('pathFailed'))
+          }
+        },
+      }, part)
+    }),
+    React.createElement('button', { type: 'button', title: path, onClick: () => openFile(path) }, name),
+    React.createElement('small', { role: 'status' }, feedback),
+  )
 }

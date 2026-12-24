@@ -302,7 +302,7 @@ export type PrefSpec = BooleanSpec | ChoiceSpec | TextSpec | ColorSpec | ListSpe
  * clamping here keeps legacy or invalid values from preventing startup.
  */
 export const PREFS = {
-  brand: { type: 'choice', values: BRANDS, default: BRAND_CLAUDE, legacy: { [BRAND_DEEPSEEK_LEGACY]: BRAND_DEEPSEEK } },
+  brand: { type: 'choice', values: BRANDS, default: BRAND_DEEPSEEK, legacy: { [BRAND_DEEPSEEK_LEGACY]: BRAND_DEEPSEEK } },
   brandName: { type: 'text', default: '', max: BRAND_NAME_MAX },
   /** The ink of the brand's own art while the brand marks follow the theme style; a preset carries its own. */
   brandInk: { type: 'choice', values: BRAND_INKS, default: BRAND_INK_ORIGINAL },
@@ -320,7 +320,7 @@ export const PREFS = {
   sidebarBrand: { type: 'boolean', default: true },
   brandAccent: { type: 'color', default: '' },
   /** The selected scheme's id, or `brand` to follow the theme style; an id no scheme carries reads as `brand`. */
-  paletteColors: { type: 'text', default: PALETTE_COLORING_BRAND, max: PALETTE_SCHEME_ID_MAX },
+  paletteColors: { type: 'text', default: PALETTE_CLAUDE, max: PALETTE_SCHEME_ID_MAX },
   /** The schemes' records (palette-schemes.ts): the reader's own and the presets' overrides. */
   paletteSchemes: { type: 'list', default: [], max: PALETTE_SCHEME_LIMIT, entryMax: PALETTE_SCHEME_ENTRY_MAX, drop: [] },
   /** UI records layered over file-defined schemes; effective records merge by id. */
@@ -381,7 +381,7 @@ export const PREFS = {
   fontCode: { type: 'list', default: [], max: FONT_STACK_MAX, entryMax: FONT_NAME_MAX, drop: [] },
   composerBottomGap: { type: 'choice', values: COMPOSER_GAPS, default: COMPOSER_GAP_THEME },
   /** The mascot on the composer; the resolved one rides the document. */
-  mascot: { type: 'choice', values: MASCOTS, default: MASCOT_BRAND },
+  mascot: { type: 'choice', values: MASCOTS, default: MASCOT_CRAB },
   mascotScope: { type: 'choice', values: MASCOT_SCOPES, default: MASCOT_SCOPE_ALL },
   permissionsControl: { type: 'boolean', default: true },
   statsPosition: {
@@ -553,7 +553,8 @@ export function clampPrefs(value: unknown): Prefs {
     out.paletteColors = PALETTE_COLORING_CUSTOM
     out.brandAccent = ''
   }
-  carryPaletteSchemes(out)
+  // Legacy palettes with no explicit brand were authored on the warm Claude base.
+  carryPaletteSchemes(out, section.brand === undefined ? BRAND_CLAUDE : out.brand as Prefs['brand'])
   carryBrandingPresets(out)
   return out as unknown as Prefs
 }
@@ -595,7 +596,7 @@ export function migrationWriteBack(value: unknown): Partial<Prefs> | null {
  * carry retires at v0.23.0: migrationWriteBack stores its result on the first
  * form read.
  */
-function carryPaletteSchemes(out: Record<string, unknown>) {
+function carryPaletteSchemes(out: Record<string, unknown>, previousBrand: Prefs['brand']) {
   const presets: readonly string[] = PALETTE_PRESETS
   const { entries, problems } = normalizePaletteSchemes(out.paletteSchemes as string[], presets)
   const carried = carryCustomPalette(entries, {
@@ -603,7 +604,7 @@ function carryPaletteSchemes(out: Record<string, unknown>) {
     canvasLight: out.customCanvasLight as string,
     canvasDark: out.customCanvasDark as string,
     code: out.customCode as string,
-  }, BRAND_DEFAULT_PRESETS[out.brand as typeof BRANDS[number]], out.paletteColors === PALETTE_COLORING_CUSTOM, presets)
+  }, BRAND_DEFAULT_PRESETS[previousBrand], out.paletteColors === PALETTE_COLORING_CUSTOM, presets)
   out.customAccent = ''
   out.customCanvasLight = ''
   out.customCanvasDark = ''

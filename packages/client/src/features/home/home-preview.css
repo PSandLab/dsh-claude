@@ -163,7 +163,7 @@ body[data-dsh-claude-style] .dsh-claude-home-sample-context {
   display: flex;
   gap: 1.2cqw;
   width: 100%;
-  margin-top: auto;
+  margin-top: 3px;
 }
 
 body[data-dsh-claude-style] .dsh-claude-home-sample-chip {

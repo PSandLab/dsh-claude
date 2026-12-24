@@ -7,20 +7,18 @@ body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-l
 }
 
 body[data-dsh-claude-style][data-dsh-claude-motion="full"][data-dsh-claude-liveliness] :is(button, [role="menuitem"]):not(:disabled):active {
-  scale: 0.92;
+  scale: .982;
+  transition-duration: calc(var(--dsh-claude-duration-feedback) * .7);
 }
 
-/* The composer glows brighter as the draft grows, and breathes while a turn runs. */
-body[data-dsh-claude-style][data-dsh-claude-liveliness] [data-composer-card] {
-  box-shadow: 0 0 calc(var(--dsh-claude-lively-charge, 0) * 22px) color-mix(in srgb, var(--dsw-alias-brand-primary) calc(var(--dsh-claude-lively-charge, 0) * 45%), transparent);
+body[data-dsh-claude-style][data-dsh-claude-motion="full"][data-dsh-claude-liveliness] button:is([data-dsh-claude-part~="row-icon-button"], [data-dsh-claude-part~="composer-primary"]):active {
+  scale: .94;
 }
-
-body[data-dsh-claude-style][data-dsh-claude-motion="full"][data-dsh-claude-lively-running]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) [data-composer-card] {
-  animation: dsh-claude-lively-aura var(--dsh-claude-period-breathe) var(--dsh-claude-ease-in-out) infinite;
-}
-
-@keyframes dsh-claude-lively-aura {
-  50% { box-shadow: 0 0 24px color-mix(in srgb, var(--dsw-alias-brand-primary) 45%, transparent); }
+body[data-dsh-claude-style][data-dsh-claude-liveliness="lively"] .dsh-claude-lively-ambient span {
+  opacity: .16;
+  max-width: 3px;
+  max-height: 3px;
+  border-radius: 50%;
 }
 
 body[data-dsh-claude-style][data-dsh-claude-lively-drop] [data-composer-card] {

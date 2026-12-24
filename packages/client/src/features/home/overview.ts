@@ -26,7 +26,7 @@ import { copy } from './copy'
  */
 export function createHomeOverview() {
   function statCell(key: string, label: string, text: string, skeleton: boolean) {
-    const value = React.createElement('span', { className: 'dsh-claude-home-stat-value' }, skeleton ? '' : text)
+    const value = React.createElement('span', { key: text, className: 'dsh-claude-home-stat-value' }, skeleton ? '' : text)
     return React.createElement(
       'div',
       { key, className: 'dsh-claude-home-stat', 'data-stat': key, 'data-skeleton': skeleton ? '' : undefined },
