@@ -3,6 +3,7 @@ import { buildElement, closestFrom } from '@dsh-claude-style/engine/dom'
 import {
   CHAT_FLOW_SELECTOR, CONVERSATION_SESSION_ATTRIBUTE, DARK_THEME_ATTRIBUTE, HEADER_TITLE_SELECTOR, SESSION_ROW_KEY_ATTRIBUTE, SESSION_ROW_SELECTOR,
 } from '@dsh-claude-style/contracts/dom'
+import { CUSTOM_PALETTE_ATTR, PALETTE_ATTR } from '../../constants'
 import { animates } from './level'
 import { tween } from './tween'
 
@@ -66,11 +67,11 @@ export function installNavigationEffects() {
   }
   settle()
 
-  /* The host flips the theme in one frame. A sheet of the old background opens from the last press, so the new one spreads out from it. */
+  /* A light, dark or palette change lands in one frame. A sheet of the old background opens from the last press, so the new one spreads out from it. */
   let point = { x: window.innerWidth / 2, y: window.innerHeight / 2 }
   let ground = getComputedStyle(document.body).backgroundColor
   const onPoint = (event: PointerEvent) => { point = { x: event.clientX, y: event.clientY } }
-  const theme = subscribeMutations(document.body, { attributes: true, attributeFilter: [DARK_THEME_ATTRIBUTE] }, () => {
+  const theme = subscribeMutations(document.body, { attributes: true, attributeFilter: [DARK_THEME_ATTRIBUTE, PALETTE_ATTR, CUSTOM_PALETTE_ATTR] }, () => {
     const old = ground
     ground = getComputedStyle(document.body).backgroundColor
     if (!animates() || old === ground) return
