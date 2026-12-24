@@ -13,10 +13,19 @@ import { parsePaletteScheme } from '@dsh-claude-style/contracts/palette-schemes'
 
 test('every declared legacy value is written back as the value it reads as', () => {
   const patch = migrationWriteBack({ brand: 'off', statusDetail: 'simple', autoPopover: false, pageZoom: '0.8', chatAnimations: 'off', statsPosition: 'context' })
-  expect(patch).toEqual({ brand: BRAND_DEEPSEEK, statusDetail: false, autoPopover: 'off', pageZoom: '80', chatAnimations: false, statsPosition: 'off' })
+  expect(patch).toEqual({ brand: BRAND_DEEPSEEK, paletteColors: 'brand', mascot: 'brand', statusDetail: false, autoPopover: 'off', pageZoom: '80', chatAnimations: false, statsPosition: 'off' })
   expect(migrationWriteBack({ statsPosition: 'rail' })).toEqual({ statsPosition: 'inline' })
   expect(migrationWriteBack({ contextDisplay: 'ring-ramp' })).toEqual({ contextDisplay: 'ring' })
   expect(migrationWriteBack({ contextDisplay: 'ring-band' })).toEqual({ contextDisplay: 'ring', contextRampMode: 'classic' })
+})
+
+test('legacy DeepSeek keeps its whale and blue palette unless the reader chose their own', () => {
+  const old = { brand: 'off' }
+  const stored = { ...old, ...migrationWriteBack(old) }
+  expect(clampPrefs(old)).toMatchObject({ paletteColors: 'brand', mascot: 'brand' })
+  expect(clampPrefs(stored)).toEqual(clampPrefs(old))
+  expect(migrationWriteBack({ ...old, paletteColors: 'rose', mascot: 'off' })).toEqual({ brand: BRAND_DEEPSEEK })
+  expect(clampPrefs({})).toMatchObject({ brand: BRAND_DEEPSEEK, paletteColors: 'claude', mascot: 'crab' })
 })
 
 test('canonical, unmapped and absent values produce no write', () => {

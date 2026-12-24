@@ -538,6 +538,11 @@ export function clampPrefs(value: unknown): Prefs {
     if (key === 'fontProse' || key === 'fontUi' || key === 'fontCode') continue
     out[key] = clampPref(spec, section[key])
   }
+  // The old "off" style implicitly opted into DeepSeek's blue and whale.
+  if (section.brand === BRAND_DEEPSEEK_LEGACY) {
+    if (section.paletteColors === undefined) out.paletteColors = PALETTE_COLORING_BRAND
+    if (section.mascot === undefined) out.mascot = MASCOT_BRAND
+  }
   out.fontProse = clampFontStack(section.fontProse)
   out.fontUi = clampFontStack(section.fontUi)
   out.fontCode = clampFontStack(section.fontCode)
@@ -578,6 +583,10 @@ export function migrationWriteBack(value: unknown): Partial<Prefs> | null {
   }
   if (section.contextDisplay === CONTEXT_DISPLAY_RING_BAND_LEGACY && section.contextRampMode === undefined) {
     patch.contextRampMode = clamped.contextRampMode
+  }
+  if (section.brand === BRAND_DEEPSEEK_LEGACY) {
+    if (section.paletteColors === undefined) patch.paletteColors = clamped.paletteColors
+    if (section.mascot === undefined) patch.mascot = clamped.mascot
   }
   if (PALETTE_CARRY_KEYS.some(key => section[key] !== undefined && section[key] !== '' && section[key] !== clamped[key])) {
     for (const key of PALETTE_CARRY_KEYS) patch[key] = clamped[key]
