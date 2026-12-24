@@ -3,23 +3,27 @@ import { NATIVE_SIDEBAR_TOGGLE_SELECTOR, SIDEBAR_COLLAPSED_ATTRIBUTE, SIDEBAR_TO
 import { LIVELY_ZEN_ATTR } from '../../constants'
 
 /** Cmd/Ctrl + . folds the sidebar through the host's own toggle and quiets the chrome. */
-export function installZen() {
+export function createZen() {
   const toggles = observeMatches<HTMLElement>(`${SIDEBAR_TOGGLE_SELECTOR}, ${NATIVE_SIDEBAR_TOGGLE_SELECTOR}`)
   const collapsed = observeMatches(`[${SIDEBAR_COLLAPSED_ATTRIBUTE}]`)
   let folded = false
-  function onKey(event: KeyboardEvent) {
-    if (event.key !== '.' || !(event.metaKey || event.ctrlKey) || event.shiftKey || event.altKey) return
-    event.preventDefault()
+  function toggle() {
     const zen = document.body.toggleAttribute(LIVELY_ZEN_ATTR)
     // Leaving reopens the sidebar only where entering was what closed it.
     if (zen) folded = collapsed.all().length === 0
     if (folded) toggles.all()[0]?.click()
   }
+  function onKey(event: KeyboardEvent) {
+    if (event.key !== '.' || !(event.metaKey || event.ctrlKey) || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    toggle()
+  }
   document.addEventListener('keydown', onKey, true)
-  return () => {
+  const stop = () => {
     document.removeEventListener('keydown', onKey, true)
     document.body.removeAttribute(LIVELY_ZEN_ATTR)
     toggles.release()
     collapsed.release()
   }
+  return { toggle, stop }
 }

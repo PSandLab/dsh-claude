@@ -21,7 +21,7 @@ body[data-dsh-claude-style] div.dsh-claude-lively-quote button:hover {
   background: var(--dsw-alias-border-l1);
 }
 
-body[data-dsh-claude-style] :is(.dsh-claude-lively-note, .dsh-claude-lively-link, .dsh-claude-lively-thought, .dsh-claude-lively-turnbar) {
+body[data-dsh-claude-style] :is(.dsh-claude-lively-note, .dsh-claude-lively-undo, .dsh-claude-lively-jump, .dsh-claude-lively-link, .dsh-claude-lively-thought, .dsh-claude-lively-turnbar) {
   position: fixed;
   z-index: var(--dsh-claude-layer-float);
   white-space: nowrap;

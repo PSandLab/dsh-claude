@@ -76,6 +76,34 @@
     "packages/client/src/features/permissions/stray-nodes.ts": {
       "count": 3,
       "reason": "The first pass of an install reads the control's nodes a previous generation left in the document (a client reload drops its disposals); later passes work from the nodes the feature holds."
+    },
+    "packages/client/src/features/lively/companions.ts": {
+      "count": 4,
+      "reason": "One-off reads made when the reader acts or a tool changes state, and the teardown sweep of marks this feature set; no standing registry is worth holding for them."
+    },
+    "packages/client/src/features/lively/composer-fx.ts": {
+      "count": 1,
+      "reason": "One-off reads made when the reader acts or a tool changes state, and the teardown sweep of marks this feature set; no standing registry is worth holding for them."
+    },
+    "packages/client/src/features/lively/nav-fx.ts": {
+      "count": 3,
+      "reason": "One-off reads made when the reader acts or a tool changes state, and the teardown sweep of marks this feature set; no standing registry is worth holding for them."
+    },
+    "packages/client/src/features/lively/palette.ts": {
+      "count": 2,
+      "reason": "One-off reads made when the reader acts or a tool changes state, and the teardown sweep of marks this feature set; no standing registry is worth holding for them."
+    },
+    "packages/client/src/features/lively/rewind-fx.ts": {
+      "count": 1,
+      "reason": "One-off reads made when the reader acts or a tool changes state, and the teardown sweep of marks this feature set; no standing registry is worth holding for them."
+    },
+    "packages/client/src/features/lively/tool-fx.ts": {
+      "count": 4,
+      "reason": "One-off reads made when the reader acts or a tool changes state, and the teardown sweep of marks this feature set; no standing registry is worth holding for them."
+    },
+    "packages/client/src/features/lively/turn-actions.ts": {
+      "count": 4,
+      "reason": "One-off reads made when the reader acts or a tool changes state, and the teardown sweep of marks this feature set; no standing registry is worth holding for them."
     }
   }
 }

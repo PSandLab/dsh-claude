@@ -4,6 +4,7 @@ import { CHAT_RUNNING_HOLDING_ATTRIBUTE, CHAT_RUNNING_SELECTOR, COMPOSER_CARD_SE
 import { createAttentionFeed } from '../../shared/attention-feed'
 import { LIVELY_RUNNING_ATTR } from '../../constants'
 import { burst } from './burst'
+import { motionEase, motionMs } from '../../shared/motion'
 import { copy } from './copy'
 import { animates, partying } from './level'
 import { createTabStatus } from './tab-status'
@@ -45,8 +46,10 @@ export function installRunEffects(ctx: HostContext, say: (text: string) => void)
     else if (late) say(copy('thoughtLate'))
     const card = cards.all()[0]
     const long = startedAt > 0 && performance.now() - startedAt > LONG_RUN_MS
-    if (card === undefined || !animates() || !(partying() || long)) return
+    if (card === undefined || !animates()) return
     const box = card.getBoundingClientRect()
+    card.animate([{ outline: '0px solid var(--dsw-alias-brand-primary)', outlineOffset: '0px' }, { outline: '3px solid transparent', outlineOffset: '22px' }], { duration: motionMs('--dsh-claude-duration-burst'), easing: motionEase('--dsh-claude-ease-out') })
+    if (!(partying() || long)) return
     burst(box.left + box.width / 2, box.top, partying() ? 36 : 14, box.width * 0.6)
   })
   const seen = () => {

@@ -78,5 +78,97 @@
   "thoughtLate": {
     "zh": "夜深啦……",
     "en": "up late?"
+  },
+  "pasted": {
+    "zh": "{count} 行已作为文件附上",
+    "en": "{count} lines attached as a file"
+  },
+  "pasteInline": {
+    "zh": "改为直接粘贴",
+    "en": "Paste inline instead"
+  },
+  "jump": {
+    "zh": "回到最新",
+    "en": "Jump to latest"
+  },
+  "jumpCount": {
+    "zh": "{count} 条新内容",
+    "en": "{count} new · Jump to latest"
+  },
+  "thoughtError": {
+    "zh": "哎呀…",
+    "en": "uh oh…"
+  },
+  "thoughtPass": {
+    "zh": "测试通过！",
+    "en": "tests pass!"
+  },
+  "thoughtFull": {
+    "zh": "快装不下了…",
+    "en": "getting cozy…"
+  },
+  "thoughtStreak": {
+    "zh": "连续 {count} 天！",
+    "en": "{count} days in a row!"
+  },
+  "thoughtHello": {
+    "zh": "嗨！",
+    "en": "hi!"
+  },
+  "thoughtRetry": {
+    "zh": "再来一次！",
+    "en": "round two!"
+  },
+  "answer": {
+    "zh": "回答",
+    "en": "Answer"
+  },
+  "you": {
+    "zh": "我",
+    "en": "You"
+  },
+  "star": {
+    "zh": "加星标",
+    "en": "Star this turn"
+  },
+  "copyMarkdown": {
+    "zh": "复制 Markdown",
+    "en": "Copy as Markdown"
+  },
+  "copyImage": {
+    "zh": "复制为图片",
+    "en": "Copy as image"
+  },
+  "collapseTurn": {
+    "zh": "折叠回答",
+    "en": "Collapse this answer"
+  },
+  "newChat": {
+    "zh": "新对话",
+    "en": "New chat"
+  },
+  "pickModel": {
+    "zh": "切换模型",
+    "en": "Switch model"
+  },
+  "openSettings": {
+    "zh": "打开设置",
+    "en": "Open settings"
+  },
+  "palette": {
+    "zh": "搜索命令与对话",
+    "en": "Search commands and chats"
+  },
+  "focusMode": {
+    "zh": "专注模式",
+    "en": "Focus mode"
+  },
+  "copyChat": {
+    "zh": "复制整个对话",
+    "en": "Copy whole chat"
+  },
+  "saveChat": {
+    "zh": "导出对话为 Markdown",
+    "en": "Export chat as Markdown"
   }
 }

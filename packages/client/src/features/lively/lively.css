@@ -39,8 +39,8 @@ body[data-dsh-claude-style][data-dsh-claude-liveliness] .md-code-block > div:fir
   border-radius: 12px 12px 0 0;
 }
 
-body[data-dsh-claude-style] [data-dsh-claude-lively-folded] [data-code-block-content] {
-  max-height: 24lh;
+body[data-dsh-claude-style] [data-dsh-claude-lively-folded] [data-code-block-content] pre {
+  max-height: 30lh;
   overflow: hidden;
   mask-image: linear-gradient(#000 70%, transparent);
 }
@@ -189,7 +189,7 @@ body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-l
     display: none;
   }
 
-  body[data-dsh-claude-style] [data-dsh-claude-lively-folded] [data-code-block-content] {
+  body[data-dsh-claude-style] [data-dsh-claude-lively-folded] [data-code-block-content] pre {
     max-height: none;
     mask-image: none;
   }

@@ -1,0 +1,30 @@
+/* Tool calls sit on a line that draws itself, each with a node that pops when it settles. */
+body[data-dsh-claude-style][data-dsh-claude-liveliness] [data-step-process-body] [data-chat-call-id] { position: relative; margin-left: 18px; }
+body[data-dsh-claude-style][data-dsh-claude-liveliness] [data-step-process-body] [data-chat-call-id]::before { content: ""; position: absolute; left: -12px; top: 0; bottom: -10px; width: 2px; background: var(--dsw-alias-border-l1); transform-origin: top; }
+body[data-dsh-claude-style][data-dsh-claude-liveliness] [data-step-process-body] [data-chat-call-id]::after { content: ""; position: absolute; left: -15px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--dsw-alias-label-caption); }
+body[data-dsh-claude-style][data-dsh-claude-liveliness] [data-step-process-body] [data-chat-call-id][data-dsh-claude-lively-state="ok"]::after { background: #3d9a5f; }
+body[data-dsh-claude-style][data-dsh-claude-liveliness] [data-step-process-body] [data-chat-call-id][data-dsh-claude-lively-state="error"]::after { background: #d0493f; border-radius: 2px; rotate: 45deg; }
+body[data-dsh-claude-style][data-dsh-claude-liveliness] [data-step-process-body] [data-chat-call-id][data-dsh-claude-lively-state="running"]::after { background: var(--dsw-alias-brand-primary); }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) [data-step-process-body] [data-chat-call-id]::before { animation: dsh-claude-lively-draw var(--dsh-claude-duration-surface) var(--dsh-claude-ease-out) backwards; }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) [data-step-process-body] [data-chat-call-id]:is([data-dsh-claude-lively-state="ok"], [data-dsh-claude-lively-state="error"])::after { animation: dsh-claude-lively-node var(--dsh-claude-duration-enter) var(--dsh-claude-ease-recoil); }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) [data-step-process-body] [data-chat-call-id][data-dsh-claude-lively-state="running"]::after { animation: dsh-claude-lively-blink var(--dsh-claude-period-pulse) var(--dsh-claude-ease-in-out) infinite; }
+
+@keyframes dsh-claude-lively-draw { from { scale: 1 0; } }
+@keyframes dsh-claude-lively-node { from { scale: 0; } }
+@keyframes dsh-claude-lively-blink { 50% { opacity: 0.25; } }
+
+/* Each icon acts its verb while its call runs: search scans, edit scribbles, terminal blinks. */
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) [data-tool][data-state="running"] [data-dsh-claude-part~="row-leading"] svg { animation: dsh-claude-lively-bob var(--dsh-claude-period-pulse) var(--dsh-claude-ease-in-out) infinite; }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) :is([data-tool="grep"], [data-tool="glob"], [data-tool="search"], [data-tool="web_search"], [data-tool="read"])[data-state="running"] [data-dsh-claude-part~="row-leading"] svg { animation-name: dsh-claude-lively-scan; }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) :is([data-tool="edit"], [data-tool="write"])[data-state="running"] [data-dsh-claude-part~="row-leading"] svg { animation-name: dsh-claude-lively-scribble; }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) :is([data-tool="bash"], [data-tool="run_code"])[data-state="running"] [data-dsh-claude-part~="row-leading"] svg { animation-name: dsh-claude-lively-blink; }
+
+@keyframes dsh-claude-lively-bob { 50% { translate: 0 -3px; } }
+@keyframes dsh-claude-lively-scan { 25% { translate: -3px -1px; } 50% { translate: 0 2px; } 75% { translate: 3px -1px; } }
+@keyframes dsh-claude-lively-scribble { 25% { rotate: -16deg; translate: -1px 0; } 75% { rotate: 14deg; translate: 2px 0; } }
+
+/* To-do progress, and finished items struck through with a sweep. */
+body[data-dsh-claude-style] [data-testid="todo-panel"] > .dsh-claude-lively-progress { display: block; height: 3px; margin: 0 12px; border-radius: 2px; background: var(--dsw-alias-brand-primary); scale: var(--dsh-claude-lively-done, 0) 1; transform-origin: left; transition: scale var(--dsh-claude-duration-surface) var(--dsh-claude-ease-spring); }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) :is([data-testid="todo-panel"], [data-tool="todo_write"]) li [data-has-status][data-dsh-claude-lively-struck] > span:nth-child(2) { background: linear-gradient(currentcolor, currentcolor) no-repeat left center / 100% 1px; animation: dsh-claude-lively-strike var(--dsh-claude-duration-surface) var(--dsh-claude-ease-out) backwards; }
+
+@keyframes dsh-claude-lively-strike { from { background-size: 0 1px; } }

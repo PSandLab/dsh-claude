@@ -20,7 +20,13 @@ export function installAmbient() {
     piece.style.setProperty('--dsh-claude-bit-size', `${3 + (i % 4) * 2}px`)
     layer.appendChild(piece)
   }
-  if (new Date().getMonth() === 11) layer.setAttribute(LIVELY_SEASON_ATTR, 'snow')
+  const now = new Date()
+  // The islamic calendar's ninth month is Ramadan.
+  const month = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { month: 'numeric' }).format(now)
+  if (month === '9') layer.setAttribute(LIVELY_SEASON_ATTR, 'lantern')
+  else if (now.getMonth() === 11) layer.setAttribute(LIVELY_SEASON_ATTR, 'snow')
+  const hour = now.getHours()
+  layer.setAttribute('data-hour', hour < 6 || hour >= 20 ? 'night' : hour < 11 ? 'morning' : 'day')
   // Specks belong to the empty page; a conversation is for reading.
   const flows = observeMatches(CHAT_FLOW_SELECTOR, () => sync())
   function sync() {

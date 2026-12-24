@@ -595,3 +595,11 @@ export const MARKDOWN_TABLE_CELL_SELECTOR = '[data-chat-flow] thead th'
 export const TOOL_STATE_ATTRIBUTE = 'data-state'
 /** A code block's banner, holding its language and buttons. */
 export const CODE_BLOCK_BANNER_SELECTOR = '[data-code-block-banner]'
+/** An edit call's expanded diff: its rows arrive one after another. */
+export const DIFF_VIEW_SELECTOR = '[data-diff]'
+/** The to-do panel above the composer. */
+export const TODO_PANEL_SELECTOR = '[data-testid="todo-panel"]'
+/** The `/` and `@` menu the composer unfolds. */
+export const TRIGGER_MENU_SELECTOR = '[data-trigger-menu]'
+/** The context meter beside the composer; its button's label carries the used percentage. */
+export const CONTEXT_METER_SELECTOR = '[data-dsh-claude-context-meter]'

@@ -3,6 +3,7 @@ import { buildElement, closestFrom } from '@dsh-claude-style/engine/dom'
 import { CODE_BLOCK_CONTENT_SELECTOR, CODE_BLOCK_SELECTOR, MARKDOWN_TABLE_CELL_SELECTOR, MARKDOWN_TABLE_SELECTOR } from '@dsh-claude-style/contracts/dom'
 import { LIVELY_FOLDED_ATTR } from '../../constants'
 import { copy } from './copy'
+import { onStreamChange } from './settled'
 import { slideRows } from './slide-rows'
 
 /** Blocks longer than this arrive folded. */
@@ -58,6 +59,10 @@ export function installBlocks() {
     return [...cell.childNodes].filter((node) => !(node instanceof HTMLButtonElement)).map((node) => node.textContent ?? '').join('').trim()
   }
   dressAll()
+  const settled = onStreamChange(() => {
+    foldAll()
+    dressAll()
+  })
 
   function onSort(event: Event) {
     const cell = closestFrom<HTMLTableCellElement>(event.target, MARKDOWN_TABLE_CELL_SELECTOR)
@@ -77,6 +82,7 @@ export function installBlocks() {
   document.addEventListener('click', onSort)
 
   return () => {
+    settled()
     blocks.release()
     tables.release()
     document.removeEventListener('click', onSort)

@@ -1,0 +1,62 @@
+/* Composer: the send button grows in, nudges, and pulses while a turn runs. */
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) button.dsh-claude-lively-send { transition: scale var(--dsh-claude-duration-enter) var(--dsh-claude-ease-spring), rotate var(--dsh-claude-duration-enter) var(--dsh-claude-ease-spring); }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) button.dsh-claude-lively-send:disabled { scale: 0.82; rotate: -12deg; }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) button.dsh-claude-lively-send:not(:disabled):hover { scale: 1.1; }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) button.dsh-claude-lively-send:not(:disabled):hover svg { translate: 1px -2px; transition: translate var(--dsh-claude-duration-open) var(--dsh-claude-ease-spring); }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"])[data-dsh-claude-lively-running] button.dsh-claude-lively-send { animation: dsh-claude-lively-ring var(--dsh-claude-period-pulse) var(--dsh-claude-ease-out) infinite; }
+
+@keyframes dsh-claude-lively-ring {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--dsw-alias-brand-primary) 60%, transparent); }
+  to { box-shadow: 0 0 0 10px transparent; }
+}
+
+/* Reasoning effort tints the rim. */
+body[data-dsh-claude-style][data-dsh-claude-liveliness][data-dsh-claude-lively-mode="high"] [data-composer-card] { border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 55%, var(--dsw-alias-border-l1)); }
+body[data-dsh-claude-style][data-dsh-claude-liveliness][data-dsh-claude-lively-mode="max"] [data-composer-card] { border-color: color-mix(in srgb, #6f7fd8 70%, var(--dsw-alias-border-l1)); }
+
+/* A hairline of light along the top edge of raised surfaces. */
+body[data-dsh-claude-style][data-dsh-claude-liveliness][data-ds-dark-theme] :is([data-composer-card], .md-code-block, [data-menu-material], .dsh-claude-lively-palette [role="dialog"]) { box-shadow: inset 0 1px 0 rgb(255 255 255 / 9%); }
+
+/* Scrolling text dissolves at the edges instead of being cut. */
+body[data-dsh-claude-style][data-dsh-claude-liveliness] [data-slot="sidebar"] [data-sidebar-scrollport] { mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 18px), transparent); }
+body[data-dsh-claude-style][data-dsh-claude-liveliness] [data-conversation-scroll] { mask-image: linear-gradient(transparent, #000 20px); }
+
+/* Switches stretch as they travel. */
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) [role="switch"] > span { transition: translate var(--dsh-claude-duration-enter) var(--dsh-claude-ease-recoil), transform var(--dsh-claude-duration-enter) var(--dsh-claude-ease-recoil), scale var(--dsh-claude-duration-feedback) var(--dsh-claude-ease-spring); }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) [role="switch"]:active > span { scale: 1.35 0.85; }
+
+/* A press ripples outward. */
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) button:not(:disabled):not([data-disclosure-row]):active { box-shadow: 0 0 0 4px color-mix(in srgb, var(--dsw-alias-brand-primary) 22%, transparent); }
+
+/* Highlighting settles into its colours, and the language tag clicks into place. */
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) .md-code-block pre span { transition: color var(--dsh-claude-duration-reveal) linear; }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) .md-code-block [data-code-block-banner] { animation: dsh-claude-lively-tab var(--dsh-claude-duration-surface) var(--dsh-claude-ease-recoil) backwards; }
+
+@keyframes dsh-claude-lively-tab { from { translate: -18px 0; opacity: 0; } }
+
+/* Thinking: rolling preview fades at its edges, the clock holds still, and finishing flashes the edge. */
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) [data-variant="think"][data-state="running"] [data-markdown-variant] { mask-image: linear-gradient(transparent, #000 25%, #000 80%, transparent); }
+body[data-dsh-claude-style] [data-chat-running] { font-variant-numeric: tabular-nums; }
+body[data-dsh-claude-style] [data-dsh-claude-lively-handoff] { animation: dsh-claude-lively-handoff var(--dsh-claude-duration-burst) var(--dsh-claude-ease-out); }
+
+@keyframes dsh-claude-lively-handoff {
+  from { box-shadow: -10px 0 0 -7px var(--dsw-alias-brand-primary); }
+  to { box-shadow: -10px 0 0 -7px transparent; }
+}
+
+/* The running line pulses with the pace of the words arriving. */
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) [data-chat-running] [data-dsh-claude-part~="running-icon"] { scale: calc(1 + var(--dsh-claude-lively-pace, 0) * 0.45); transition: scale var(--dsh-claude-duration-surface) var(--dsh-claude-ease-spring); }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) [data-composer-card] { border-bottom-width: calc(1px + var(--dsh-claude-lively-pace, 0) * 3px); }
+
+/* The / and @ menu's chosen row eases between rows. */
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) [data-trigger-menu] [role="option"] { transition: background-color var(--dsh-claude-duration-open) var(--dsh-claude-ease-settle), padding-left var(--dsh-claude-duration-enter) var(--dsh-claude-ease-spring); }
+body[data-dsh-claude-style][data-dsh-claude-motion="full"]:is([data-dsh-claude-liveliness="lively"], [data-dsh-claude-liveliness="party"]) [data-trigger-menu] [role="option"][aria-selected="true"] { padding-left: 16px; }
+
+/* Tables keep their header while they scroll past. */
+body[data-dsh-claude-style][data-dsh-claude-liveliness] [data-chat-flow] thead th { position: sticky; top: 0; z-index: 1; background-color: var(--dsw-alias-bg-layer-3); }
+
+/* Focus mode: quieter chrome, a wider column, and a mascot that dozes. */
+body[data-dsh-claude-style][data-dsh-claude-lively-zen] [data-conversation-content] { --dsh-chat-content-width: 62rem; --dsh-composer-card-max-width: 63rem; }
+body[data-dsh-claude-style][data-dsh-claude-lively-zen] :is([data-dsh-claude-part~="header-utilities"], [data-slot="conversation.composer.dock"], .dsh-claude-lively-turnbar) { opacity: 0.15; transition: opacity var(--dsh-claude-duration-surface) var(--dsh-claude-ease-settle); }
+body[data-dsh-claude-style][data-dsh-claude-lively-zen] :is([data-dsh-claude-part~="header-utilities"], [data-slot="conversation.composer.dock"]):hover { opacity: 1; }
+body[data-dsh-claude-style][data-dsh-claude-lively-zen] :is(.dsh-claude-crab, .dsh-claude-whalegirl, .dsh-claude-whale) { opacity: 0.35; filter: saturate(0.4); }
